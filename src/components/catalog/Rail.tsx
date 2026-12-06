@@ -41,7 +41,7 @@ export function Rail({ id, icon, title, eyebrow, href, hrefLabel = "See all", ch
   };
 
   return (
-    <section id={id} className={cn("group/rail relative scroll-mt-28", className)} aria-label={title}>
+    <section id={id} className={cn("group/rail relative scroll-mt-36", className)} aria-label={title}>
       <div className="wrap mb-4 flex items-end justify-between gap-4 md:mb-5">
         <div>
           {eyebrow && (

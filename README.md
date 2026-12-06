@@ -1,9 +1,9 @@
-# FLIXZA – Step 02: Discovery
+# FLIXZA – Step 03: Movie & Series Experience
 
 Premium movie, TV and anime discovery. Design language: **NEON PULSE**
 (electric violet · subtle magenta · controlled cyan, on a cinematic dark theme with a matching light theme).
 
-> Step 01 was the brand + UI foundation; Step 02 adds the full discovery experience.
+> Step 01 was the brand + UI foundation, Step 02 the discovery experience, Step 03 the title details.
 > There is **no video playback** and no real catalogue – all 56 titles, cast, studios and artwork
 > are fictional and generated in code.
 
@@ -48,6 +48,33 @@ Version ranges in `package.json` are caret ranges – run `npm outdated` to see 
 - Phones get a bottom-sheet filter panel; desktop gets a sticky dropdown toolbar.
 - The header **Browse** menu links to Explore, the curated collections and every genre.
 
+## Details pages (Step 03)
+`/movie/[slug]` and `/tv/[slug]` (series and anime) share one layout:
+- Cinematic backdrop and poster, title, tagline, score, age rating, release year, runtime or seasons, genres.
+- Sticky section nav with scroll-spy: Overview, Episodes, Cast & crew, Similar, Recommended.
+- Rating panel (score ring, audience and critics bars; demo values) or a premiere countdown for unreleased titles.
+- Cast cards with roles and key crew. Every name opens a search for that person, so credits are real links.
+- **Similar titles** (shared genres, format, studio), **More from the cast** (shared cast members) and
+  **You might also like** (broader, cross-format picks that never repeat the similar rail).
+- **Series and anime**: season tabs (arrow keys, Home/End), season stats and air dates, a Start/Continue
+  watching card, episode cards with synopsis, runtime, finale and "Airs 11 Dec" states and watched tracking
+  (per episode or whole season, saved on this device). Unaired episodes are disabled, never faked.
+
+### Trailers
+FLIXZA does not host or download video. Every title in the demo catalogue is fictional, so none has a
+licensed trailer and none is shown. Two paths exist:
+- **Watch teaser** (default): an in-app animated teaser built from the title's key art and credits. It is
+  labelled as a teaser and uses no third-party media.
+- **Watch trailer**: appears only for a title that carries valid `trailer` metadata. Playback uses the
+  provider's official embed (YouTube privacy-enhanced mode or Vimeo with Do Not Track) and nothing from the
+  provider loads until the viewer clicks "Load trailer". Ids are validated (`src/lib/trailers.ts`).
+
+To attach a trailer you are licensed to embed, add it to a title in `src/lib/catalog.ts`:
+```ts
+trailer: { provider: "youtube", id: "<11-character id>", credit: "Rights holder name" }
+```
+Confirm the video allows embedding and that you may show it before adding it.
+
 The demo catalogue treats **5 Dec 2026** as "today" (`CATALOG_DATE` in `src/lib/catalog.ts`), so
 "upcoming", "new" and "recently added" are deterministic. Popularity and trend values are demo numbers.
 
@@ -60,9 +87,12 @@ src/components/
   home/             Hero carousel, editorial Spotlight
   catalog/          PosterCard, WideCard, Rail, DiscoverySections, Explorer (+ FilterSheet, GenreMultiSelect),
                     GenreDirectory, CollectionTiles, KindPage, SearchView, MyListView
-  details/          TitleDetails, Episodes
+  details/          TitleDetails, Episodes, DetailsNav, RatingPanel, CastCrew,
+                    TrailerButton, TeaserDialog, TrailerDialog
   ui/               Icon set, procedural Artwork, Popover, ThemeSwitcher, buttons
 src/lib/            catalog (demo data + search), discovery (filters, sorts, URL params, sections),
+                    episodes (seasons, air dates, next up), people (cast and crew), recommend, ratings,
+                    trailers (safe embed URLs), watched store,
                     theme store, My List store, nav
 public/             icons, favicon.ico, og.png, sw.js, offline.html
 scripts/            generate-icons.mjs
@@ -83,3 +113,6 @@ scripts/            generate-icons.mjs
 - Artwork is inline SVG, which makes list pages HTML-heavy; image optimisation/lazy rendering is a later step.
 - Filtering runs client-side over the in-memory demo catalogue; a real API would move it server-side.
 - Upcoming titles can be saved to My List but have no reminders or notifications yet.
+- Episode titles and synopses, crew beyond the first credit and audience/critic percentages are generated placeholders.
+- No fictional title has a real trailer. The provider embed path is built and tested but ships with no data.
+- Watched progress is stored in the browser only; there is no sync across devices.

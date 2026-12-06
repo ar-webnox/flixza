@@ -1,3 +1,5 @@
+import { crewOf } from "./people";
+import type { Trailer } from "./trailers";
 import { hashString } from "./utils";
 
 export type Kind = "movie" | "series" | "anime";
@@ -47,6 +49,8 @@ export interface Title {
   popularity: number;
   /** Demo momentum index for "trending". */
   trend: number;
+  /** Official trailer, only when licensed for embedding. None of the fictional demo titles has one. */
+  trailer?: Trailer;
 }
 
 type RawTitle = Omit<Title, "released" | "added" | "popularity" | "trend">;
@@ -618,7 +622,7 @@ export function search(query: string): Title[] {
   const terms = q.split(/\s+/);
   return CATALOG.map((t) => {
     const name = t.title.toLowerCase();
-    const hay = [t.tagline, t.synopsis, t.creator, t.studio ?? "", ...t.cast, ...t.genres.map(genreName), kindLabel(t.kind)]
+    const hay = [t.tagline, t.synopsis, t.creator, t.studio ?? "", ...t.cast, ...crewOf(t).map((c) => c.name), ...t.genres.map(genreName), kindLabel(t.kind)]
       .join(" ")
       .toLowerCase();
     let s = 0;

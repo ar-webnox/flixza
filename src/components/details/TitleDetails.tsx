@@ -1,5 +1,8 @@
 import Link from "next/link";
-import { formatDate, genreName, isRated, isUpcoming, kindLabel, metaLine, related, type Title } from "@/lib/catalog";
+import { formatDate, genreName, isRated, isUpcoming, kindLabel, metaLine, type Title } from "@/lib/catalog";
+import { nextAiring, shortDate, weekday } from "@/lib/episodes";
+import { crewOf } from "@/lib/people";
+import { recommendedTitles, sameCast, similarTitles } from "@/lib/recommend";
 import { Artwork } from "@/components/ui/Artwork";
 import { Icon } from "@/components/ui/Icon";
 import { MyListButton } from "@/components/ui/MyListButton";
@@ -7,25 +10,39 @@ import { PlayButton } from "@/components/ui/PlayButton";
 import { ShareButton } from "@/components/ui/ShareButton";
 import { PosterCard } from "@/components/catalog/PosterCard";
 import { Rail } from "@/components/catalog/Rail";
+import { CastCrew } from "./CastCrew";
+import { DetailsNav, type DetailsNavItem } from "./DetailsNav";
 import { Episodes } from "./Episodes";
-
-function initials(name: string) {
-  return name.split(" ").map((p) => p[0]).slice(0, 2).join("");
-}
+import { RatingPanel } from "./RatingPanel";
+import { TrailerButton } from "./TrailerButton";
 
 export function TitleDetails({ item }: { item: Title }) {
   const isMovie = item.kind === "movie";
   const upcoming = isUpcoming(item);
   const section = isMovie ? { href: "/movies", label: "Movies" } : item.kind === "anime" ? { href: "/anime", label: "Anime" } : { href: "/tv", label: "TV Shows" };
-  const more = related(item);
+
+  const similar = similarTitles(item);
+  const withCast = sameCast(item);
+  const recommended = recommendedTitles(item, similar);
+  const releasing = nextAiring(item);
+  const lead = crewOf(item)[0];
+
   const facts: Array<[string, string]> = [
-    [isMovie ? "Director" : item.kind === "anime" ? "Origin" : "Creator", item.creator.replace(/^(Director|Created by|Original story by):?\s*/, "")],
+    [lead.role, lead.name],
     ...(item.studio ? ([["Studio", item.studio]] as Array<[string, string]>) : []),
     [upcoming ? "Premieres" : "Released", formatDate(item.released)],
-    ["Status", upcoming ? "Coming soon" : "Available"],
+    ["Status", upcoming ? "Coming soon" : releasing ? "Currently airing" : "Available"],
     [isMovie ? "Runtime" : "Episode length", item.runtime],
     ...(!isMovie ? ([["Seasons", String(item.seasons?.length ?? 1)]] as Array<[string, string]>) : []),
     ["Rated", item.maturity],
+  ];
+
+  const nav: DetailsNavItem[] = [
+    { id: "overview", label: "Overview" },
+    ...(!isMovie ? [{ id: "episodes", label: "Episodes" }] : []),
+    { id: "cast", label: "Cast & crew" },
+    ...(similar.length ? [{ id: "similar", label: "Similar" }] : []),
+    ...(recommended.length ? [{ id: "recommended", label: "Recommended" }] : []),
   ];
 
   return (
@@ -64,6 +81,11 @@ export function TitleDetails({ item }: { item: Title }) {
                 <span className="rounded border border-line-strong px-1.5 py-0.5 text-xs">{item.maturity}</span>
                 <span>{metaLine(item)}</span>
                 {!isMovie && !upcoming && <span>· {item.runtime} / ep</span>}
+                {releasing && (
+                  <span className="badge badge-soon h-6 px-2.5 text-[0.65rem]">
+                    New episode {weekday(releasing.episode.airDate)} {shortDate(releasing.episode.airDate)}
+                  </span>
+                )}
               </div>
               <div className="anim-up d3 mt-7 flex flex-wrap items-center gap-3">
                 {upcoming ? (
@@ -74,6 +96,7 @@ export function TitleDetails({ item }: { item: Title }) {
                 ) : (
                   <PlayButton item={item} label={isMovie ? "Play movie" : "Play S1 E1"} />
                 )}
+                <TrailerButton item={item} />
                 <MyListButton id={item.id} title={item.title} />
                 <ShareButton title={item.title} />
               </div>
@@ -87,39 +110,37 @@ export function TitleDetails({ item }: { item: Title }) {
         </div>
       </div>
 
-      <div className="wrap mt-6 grid gap-12 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-16">
-        <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] content-start gap-12">
-          <section aria-labelledby="synopsis-h">
-            <h2 id="synopsis-h" className="mb-4 text-xl font-extrabold md:text-2xl">Synopsis</h2>
+      <DetailsNav items={nav} />
+
+      <div className="wrap mt-10 grid gap-12 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-16">
+        <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] content-start gap-14">
+          <section id="overview" aria-labelledby="overview-h" className="scroll-mt-40">
+            <h2 id="overview-h" className="mb-4 text-xl font-extrabold md:text-2xl">Overview</h2>
             <p className="max-w-3xl text-lg leading-relaxed text-ink-soft">{item.synopsis}</p>
+            {releasing && (
+              <p className="mt-5 flex max-w-3xl items-start gap-3 rounded-2xl border border-cyan/30 bg-cyan/10 p-4 text-sm">
+                <Icon name="calendar" size={18} className="mt-0.5 shrink-0 text-cyan" />
+                <span>
+                  <span className="font-bold">Next episode: S{releasing.season} E{releasing.episode.number}, {releasing.episode.title}.</span>{" "}
+                  <span className="text-ink-soft">Airs {weekday(releasing.episode.airDate)} {shortDate(releasing.episode.airDate)}.</span>
+                </span>
+              </p>
+            )}
+            <div className="mt-6 max-w-3xl"><RatingPanel item={item} /></div>
           </section>
+
           {!isMovie && !upcoming && <Episodes item={item} />}
           {!isMovie && upcoming && (
-            <section aria-labelledby="episodes-h" className="rounded-3xl border border-dashed border-line-strong p-6 md:p-8">
+            <section id="episodes" aria-labelledby="episodes-h" className="scroll-mt-40 rounded-3xl border border-dashed border-line-strong p-6 md:p-8">
               <h2 id="episodes-h" className="text-xl font-extrabold md:text-2xl">Episodes</h2>
               <p className="mt-2 text-ink-soft">The episode list will be announced closer to the premiere on {formatDate(item.released)}. Add it to My List to keep it handy.</p>
             </section>
           )}
-          <section aria-labelledby="cast-h">
-            <h2 id="cast-h" className="mb-4 text-xl font-extrabold md:text-2xl">{item.kind === "anime" ? "Voice cast" : "Cast"}</h2>
-            <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
-              {item.cast.map((c, i) => (
-                <li key={c} className="flex items-center gap-3 rounded-2xl border border-line bg-surface/60 p-3">
-                  <span
-                    className="grid size-11 shrink-0 place-items-center rounded-full text-sm font-extrabold text-white"
-                    style={{ background: `linear-gradient(${135 + i * 40}deg, ${item.palette[1]}, ${item.palette[0]})` }}
-                    aria-hidden="true"
-                  >
-                    {initials(c)}
-                  </span>
-                  <span className="min-w-0 text-sm font-semibold leading-tight">{c}</span>
-                </li>
-              ))}
-            </ul>
-          </section>
+
+          <CastCrew item={item} />
         </div>
 
-        <aside aria-label="Details" className="h-fit lg:sticky lg:top-28">
+        <aside aria-label="Details" className="h-fit lg:sticky lg:top-40">
           <dl className="glass grid gap-4 rounded-3xl p-6">
             {facts.map(([k, v]) => (
               <div key={k} className="flex items-baseline justify-between gap-4 border-b border-line pb-4 last:border-0 last:pb-0">
@@ -131,11 +152,23 @@ export function TitleDetails({ item }: { item: Title }) {
         </aside>
       </div>
 
-      {more.length > 0 && (
-        <Rail title="More like this" eyebrow="Because you looked" className="mt-20">
-          {more.map((m) => <PosterCard key={m.id} item={m} />)}
-        </Rail>
-      )}
+      <div className="mt-20 flex flex-col gap-16 md:mt-24">
+        {similar.length > 0 && (
+          <Rail id="similar" icon="sparkle" title="Similar titles" eyebrow="More like this">
+            {similar.map((m) => <PosterCard key={m.id} item={m} />)}
+          </Rail>
+        )}
+        {withCast.length > 0 && (
+          <Rail id="same-cast" icon="user" title="More from the cast" eyebrow="Familiar faces">
+            {withCast.map((m) => <PosterCard key={m.id} item={m} />)}
+          </Rail>
+        )}
+        {recommended.length > 0 && (
+          <Rail id="recommended" icon="flame" title="You might also like" eyebrow="Recommended">
+            {recommended.map((m) => <PosterCard key={m.id} item={m} />)}
+          </Rail>
+        )}
+      </div>
     </>
   );
 }

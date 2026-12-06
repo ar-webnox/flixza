@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { genreName, kindLabel, metaLine, related, type Title } from "@/lib/catalog";
+import { formatDate, genreName, isRated, isUpcoming, kindLabel, metaLine, related, type Title } from "@/lib/catalog";
 import { Artwork } from "@/components/ui/Artwork";
 import { Icon } from "@/components/ui/Icon";
 import { MyListButton } from "@/components/ui/MyListButton";
@@ -15,12 +15,14 @@ function initials(name: string) {
 
 export function TitleDetails({ item }: { item: Title }) {
   const isMovie = item.kind === "movie";
+  const upcoming = isUpcoming(item);
   const section = isMovie ? { href: "/movies", label: "Movies" } : item.kind === "anime" ? { href: "/anime", label: "Anime" } : { href: "/tv", label: "TV Shows" };
   const more = related(item);
   const facts: Array<[string, string]> = [
     [isMovie ? "Director" : item.kind === "anime" ? "Origin" : "Creator", item.creator.replace(/^(Director|Created by|Original story by):?\s*/, "")],
     ...(item.studio ? ([["Studio", item.studio]] as Array<[string, string]>) : []),
-    ["Released", String(item.year)],
+    [upcoming ? "Premieres" : "Released", formatDate(item.released)],
+    ["Status", upcoming ? "Coming soon" : "Available"],
     [isMovie ? "Runtime" : "Episode length", item.runtime],
     ...(!isMovie ? ([["Seasons", String(item.seasons?.length ?? 1)]] as Array<[string, string]>) : []),
     ["Rated", item.maturity],
@@ -54,13 +56,24 @@ export function TitleDetails({ item }: { item: Title }) {
               <h1 className="anim-up d1 mt-3 text-4xl font-extrabold leading-[0.98] sm:text-5xl lg:text-7xl">{item.title}</h1>
               <p className="anim-up d2 mt-4 text-lg italic text-ink-soft md:text-xl">{item.tagline}</p>
               <div className="anim-up d2 mt-5 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm font-semibold text-ink-soft">
-                <span className="flex items-center gap-1 rounded-full bg-violet/15 px-2.5 py-1 text-ink"><Icon name="star" size={13} className="text-[#f5b82e]" />{item.score.toFixed(1)}</span>
+                {isRated(item) ? (
+                  <span className="flex items-center gap-1 rounded-full bg-violet/15 px-2.5 py-1 text-ink"><Icon name="star" size={13} className="text-[#f5b82e]" />{item.score.toFixed(1)}</span>
+                ) : (
+                  <span className="badge badge-soon h-6 px-2.5 text-[0.65rem]">Coming soon</span>
+                )}
                 <span className="rounded border border-line-strong px-1.5 py-0.5 text-xs">{item.maturity}</span>
                 <span>{metaLine(item)}</span>
-                {!isMovie && <span>· {item.runtime} / ep</span>}
+                {!isMovie && !upcoming && <span>· {item.runtime} / ep</span>}
               </div>
               <div className="anim-up d3 mt-7 flex flex-wrap items-center gap-3">
-                <PlayButton item={item} label={isMovie ? "Play movie" : "Play S1 E1"} />
+                {upcoming ? (
+                  <button type="button" disabled className="btn btn-glass cursor-not-allowed opacity-80">
+                    <Icon name="calendar" size={18} />
+                    Premieres {formatDate(item.released)}
+                  </button>
+                ) : (
+                  <PlayButton item={item} label={isMovie ? "Play movie" : "Play S1 E1"} />
+                )}
                 <MyListButton id={item.id} title={item.title} />
                 <ShareButton title={item.title} />
               </div>
@@ -80,7 +93,13 @@ export function TitleDetails({ item }: { item: Title }) {
             <h2 id="synopsis-h" className="mb-4 text-xl font-extrabold md:text-2xl">Synopsis</h2>
             <p className="max-w-3xl text-lg leading-relaxed text-ink-soft">{item.synopsis}</p>
           </section>
-          {!isMovie && <Episodes item={item} />}
+          {!isMovie && !upcoming && <Episodes item={item} />}
+          {!isMovie && upcoming && (
+            <section aria-labelledby="episodes-h" className="rounded-3xl border border-dashed border-line-strong p-6 md:p-8">
+              <h2 id="episodes-h" className="text-xl font-extrabold md:text-2xl">Episodes</h2>
+              <p className="mt-2 text-ink-soft">The episode list will be announced closer to the premiere on {formatDate(item.released)}. Add it to My List to keep it handy.</p>
+            </section>
+          )}
           <section aria-labelledby="cast-h">
             <h2 id="cast-h" className="mb-4 text-xl font-extrabold md:text-2xl">{item.kind === "anime" ? "Voice cast" : "Cast"}</h2>
             <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">

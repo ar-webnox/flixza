@@ -4,9 +4,9 @@ import { Logo } from "@/components/brand/Logo";
 import { ThemeSegmented } from "@/components/ui/ThemeSwitcher";
 
 const COLS: Array<{ title: string; links: Array<[string, string]> }> = [
-  { title: "Browse", links: [["Movies", "/movies"], ["TV Shows", "/tv"], ["Anime", "/anime"], ["Genres", "/genres"]] },
-  { title: "Library", links: [["My List", "/my-list"], ["Search", "/search"]] },
-  { title: "Genres", links: GENRES.slice(0, 5).map((g): [string, string] => [g.name, `/genres/${g.slug}`]) },
+  { title: "Browse", links: [["Explore", "/explore"], ["Movies", "/movies"], ["TV Shows", "/tv"], ["Anime", "/anime"], ["Genres", "/genres"]] },
+  { title: "Discover", links: [["Trending now", "/explore?sort=trending"], ["Top rated", "/explore?sort=top"], ["Coming soon", "/explore?status=upcoming&sort=soonest"], ["Recently added", "/explore?sort=added"], ["My List", "/my-list"]] },
+  { title: "Genres", links: [...GENRES.slice(0, 5).map((g): [string, string] => [g.name, `/genres/${g.slug}`]), ["All genres", "/genres"]] },
 ];
 
 export function Footer() {

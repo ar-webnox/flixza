@@ -5,6 +5,7 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
 import { CATALOG, GENRES, byPopular, search, type GenreSlug, type Kind } from "@/lib/catalog";
 import { Icon } from "@/components/ui/Icon";
+import { Select } from "@/components/ui/Select";
 import { GenreTiles } from "./GenreTiles";
 import { PosterCard } from "./PosterCard";
 
@@ -67,15 +68,19 @@ export function SearchView() {
 
       {trimmed ? (
         <div className="mt-8">
-          <div className="no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5 pb-1 md:mx-0 md:flex-wrap md:justify-center md:px-0" role="group" aria-label="Filters">
+          <div className="flex flex-wrap gap-2 md:justify-center" role="group" aria-label="Filters">
             {TYPES.map((t) => (
               <button key={t.value} className="chip" aria-pressed={type === t.value} onClick={() => setType(t.value)}>{t.label}</button>
             ))}
             <span aria-hidden="true" className="mx-1 hidden w-px bg-line md:block" />
-            <button className="chip" aria-pressed={genre === "all"} onClick={() => setGenre("all")}>Any genre</button>
-            {GENRES.map((g) => (
-              <button key={g.slug} className="chip" aria-pressed={genre === g.slug} onClick={() => setGenre(g.slug)}>{g.name}</button>
-            ))}
+            <Select
+              label="Genre"
+              value={genre}
+              options={[{ value: "all", label: "Any genre" }, ...GENRES.map((g) => ({ value: g.slug as string, label: g.name }))]}
+              active={genre !== "all"}
+              onChange={(v) => setGenre(v as GenreSlug | "all")}
+              panelClassName="max-h-80 w-56 overflow-y-auto"
+            />
           </div>
 
           <p className="mb-6 mt-8 text-sm font-semibold text-ink-soft" role="status">

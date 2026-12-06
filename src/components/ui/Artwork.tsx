@@ -9,6 +9,10 @@ import { useSvgId } from "@/lib/useSvgId";
  * palette + motif – no third-party imagery is used anywhere in the project.
  */
 
+/** Round generated coordinates so the inline SVG stays compact (16-digit floats triple its size). */
+const n = (v: number) => Math.round(v * 10) / 10;
+const o2 = (v: number) => Math.round(v * 100) / 100;
+
 interface MotifProps {
   p: [string, string, string];
   id: string;
@@ -16,7 +20,7 @@ interface MotifProps {
 }
 
 function Stars({ rand, count = 26, p }: { rand: () => number; count?: number; p: MotifProps["p"] }) {
-  const dots = Array.from({ length: count }, () => ({ x: rand() * 400, y: rand() * 330, r: 0.5 + rand() * 1.5, o: 0.25 + rand() * 0.6 }));
+  const dots = Array.from({ length: count }, () => ({ x: n(rand() * 400), y: n(rand() * 330), r: n(0.5 + rand() * 1.5), o: o2(0.25 + rand() * 0.6) }));
   return (
     <g fill={p[2]}>
       {dots.map((d, i) => <circle key={i} cx={d.x} cy={d.y} r={d.r} opacity={d.o} />)}
@@ -43,8 +47,8 @@ const MOTIFS: Record<Title["motif"], (m: MotifProps) => ReactNode> = {
     let x = -10;
     const blds: Array<{ x: number; w: number; y: number }> = [];
     while (x < 410) {
-      const w = 22 + rand() * 38;
-      blds.push({ x, w, y: 330 + rand() * 150 - (x > 120 && x < 290 ? 70 : 0) });
+      const w = n(22 + rand() * 38);
+      blds.push({ x: n(x), w, y: n(330 + rand() * 150 - (x > 120 && x < 290 ? 70 : 0)) });
       x += w + 2;
     }
     return (
@@ -53,10 +57,10 @@ const MOTIFS: Record<Title["motif"], (m: MotifProps) => ReactNode> = {
         <circle cx="200" cy="300" r="104" fill={`url(#${id}s)`} />
         {[0, 1, 2, 3, 4].map((i) => <rect key={i} x="90" y={262 + i * 14 + i * i * 1.2} width="220" height={2 + i * 1.5} fill={p[0]} opacity="0.85" />)}
         {blds.map((b, i) => (
-          <g key={i}>
+          <g key={i} fill={p[2]}>
             <rect x={b.x} y={b.y} width={b.w} height={620 - b.y} fill="#05040a" opacity="0.94" />
             {Array.from({ length: Math.floor((620 - b.y) / 22) }, (_, r) =>
-              rand() > 0.55 ? <rect key={r} x={b.x + 5 + rand() * (b.w - 14)} y={b.y + 8 + r * 22} width="3" height="4" fill={p[2]} opacity={0.4 + rand() * 0.5} /> : null,
+              rand() > 0.55 ? <rect key={r} x={n(b.x + 5 + rand() * (b.w - 14))} y={n(b.y + 8 + r * 22)} width="3" height="4" opacity={o2(0.4 + rand() * 0.5)} /> : null,
             )}
           </g>
         ))}
@@ -102,7 +106,7 @@ const MOTIFS: Record<Title["motif"], (m: MotifProps) => ReactNode> = {
       {Array.from({ length: 28 }, (_, i) => {
         const a = (i / 28) * Math.PI * 2;
         const r1 = 112 + rand() * 6, r2 = r1 + 10 + rand() * 38;
-        return <line key={i} x1={200 + Math.cos(a) * r1} y1={250 + Math.sin(a) * r1} x2={200 + Math.cos(a) * r2} y2={250 + Math.sin(a) * r2} stroke={p[2]} strokeOpacity="0.45" strokeWidth="1.2" />;
+        return <line key={i} x1={n(200 + Math.cos(a) * r1)} y1={n(250 + Math.sin(a) * r1)} x2={n(200 + Math.cos(a) * r2)} y2={n(250 + Math.sin(a) * r2)} stroke={p[2]} strokeOpacity="0.45" strokeWidth="1.2" />;
       })}
     </g>
   ),
@@ -113,8 +117,8 @@ const MOTIFS: Record<Title["motif"], (m: MotifProps) => ReactNode> = {
       <rect x="-20" y="330" width="440" height="300" fill={p[0]} opacity="0.92" />
       <g stroke={p[2]} strokeOpacity="0.6" strokeWidth="1.2">
         {Array.from({ length: 9 }, (_, i) => {
-          const y = 330 + Math.pow(i / 8, 1.9) * 260;
-          return <line key={i} x1="-20" y1={y} x2="420" y2={y} strokeOpacity={0.25 + (i / 8) * 0.5} />;
+          const y = n(330 + Math.pow(i / 8, 1.9) * 260);
+          return <line key={i} x1="-20" y1={y} x2="420" y2={y} strokeOpacity={o2(0.25 + (i / 8) * 0.5)} />;
         })}
         {Array.from({ length: 17 }, (_, i) => <line key={i} x1="200" y1="330" x2={-300 + i * 75} y2="620" strokeOpacity="0.4" />)}
       </g>
@@ -144,7 +148,7 @@ const MOTIFS: Record<Title["motif"], (m: MotifProps) => ReactNode> = {
       <polygon points="120,420 420,70 432,84 140,440" fill={p[1]} opacity="0.55" />
       {Array.from({ length: 14 }, (_, i) => {
         const t = rand();
-        return <circle key={i} cx={60 + t * 300 + rand() * 30} cy={520 - t * 400 + rand() * 40} r={1 + rand() * 2.2} fill={p[2]} opacity={0.5 + rand() * 0.5} />;
+        return <circle key={i} cx={n(60 + t * 300 + rand() * 30)} cy={n(520 - t * 400 + rand() * 40)} r={n(1 + rand() * 2.2)} fill={p[2]} opacity={o2(0.5 + rand() * 0.5)} />;
       })}
     </g>
   ),

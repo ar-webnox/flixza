@@ -65,7 +65,7 @@ export function Popover({ label, button, children, align = "right", className, p
             transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
             style={{ transformOrigin: align === "right" ? "top right" : "top left" }}
             className={cn(
-              "glass absolute top-[calc(100%+0.6rem)] z-50 min-w-52 rounded-2xl p-1.5 shadow-[0_30px_60px_-20px_rgb(0_0_0/0.55)]",
+              "glass-panel absolute top-[calc(100%+0.6rem)] z-50 min-w-52 rounded-2xl p-1.5 shadow-[0_30px_60px_-20px_rgb(0_0_0/0.55)]",
               align === "right" ? "right-0" : "left-0",
               panelClassName,
             )}

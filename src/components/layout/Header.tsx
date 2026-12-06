@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { GENRES } from "@/lib/catalog";
-import { NAV, isActive } from "@/lib/nav";
+import { DESKTOP_NAV, DISCOVER_LINKS, NAV, isActive } from "@/lib/nav";
 import { useHydrated, useMyList } from "@/lib/myList";
 import { cn } from "@/lib/utils";
 import { Logo } from "@/components/brand/Logo";
@@ -57,6 +57,68 @@ function ProfileMenu() {
   );
 }
 
+function BrowseMenu({ pathname }: { pathname: string }) {
+  const active = isActive(pathname, "/explore") || isActive(pathname, "/genres");
+  return (
+    <Popover
+      label="Browse menu"
+      align="left"
+      buttonClassName={cn("relative flex h-9 items-center gap-1.5 rounded-full px-4 text-sm font-semibold transition-colors", active ? "text-white" : "text-ink-soft hover:text-ink")}
+      panelClassName="fixed! inset-x-4! top-[4.9rem]! mx-auto w-auto! max-w-3xl p-5"
+      button={({ open }) => (
+        <>
+          {active && (
+            <motion.span
+              layoutId="nav-pill"
+              className="absolute inset-0 rounded-full bg-linear-to-r from-violet-deep via-violet to-magenta shadow-[0_6px_18px_-6px_var(--violet)]"
+              transition={{ type: "spring", stiffness: 420, damping: 34 }}
+            />
+          )}
+          <span className="relative z-1">Browse</span>
+          <Icon name="chevronDown" size={14} className={cn("relative z-1 transition-transform", open && "rotate-180")} />
+        </>
+      )}
+    >
+      {(close) => (
+        <div className="grid gap-6 md:grid-cols-[1fr_1.2fr]">
+          <div>
+            <p className="eyebrow mb-3">Discover</p>
+            <ul className="grid gap-1">
+              {DISCOVER_LINKS.map((l) => (
+                <li key={l.href}>
+                  <Link href={l.href} onClick={close} className="group flex items-center gap-3 rounded-2xl p-2.5 transition hover:bg-violet/10">
+                    <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-surface-2 text-violet transition group-hover:bg-violet group-hover:text-white">
+                      <Icon name={l.icon} size={18} />
+                    </span>
+                    <span>
+                      <span className="block text-sm font-bold leading-tight">{l.label}</span>
+                      <span className="block text-xs text-ink-mute">{l.hint}</span>
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <p className="eyebrow mb-3">Genres</p>
+            <ul className="flex flex-wrap gap-2">
+              {GENRES.map((g) => (
+                <li key={g.slug}>
+                  <Link href={`/genres/${g.slug}`} onClick={close} className="chip h-9">{g.name}</Link>
+                </li>
+              ))}
+            </ul>
+            <Link href="/genres" onClick={close} className="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-violet hover:underline">
+              Full genre directory
+              <Icon name="arrowRight" size={15} />
+            </Link>
+          </div>
+        </div>
+      )}
+    </Popover>
+  );
+}
+
 export function Header() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
@@ -100,12 +162,15 @@ export function Header() {
           </Link>
 
           {/* Desktop navigation */}
-          <nav aria-label="Primary" className="ml-2 hidden lg:block">
-            <ul className="glass flex items-center gap-0.5 rounded-full p-1">
-              {NAV.map((n) => {
+          <nav aria-label="Primary" className="relative isolate ml-2 hidden lg:block">
+            {/* Glass lives on a sibling layer so dropdown panels are not nested inside a backdrop-filter. */}
+            <span aria-hidden="true" className="glass absolute inset-0 -z-10 rounded-full" />
+            <ul className="flex items-center gap-0.5 rounded-full p-1">
+              {DESKTOP_NAV.map((n) => {
                 const active = isActive(pathname, n.href);
                 return (
-                  <li key={n.href}>
+                  <li key={n.href} className="flex items-center">
+                    {n.href === "/my-list" && <BrowseMenu pathname={pathname} />}
                     <Link
                       href={n.href}
                       aria-current={active ? "page" : undefined}

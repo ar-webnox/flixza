@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { genreName, hrefFor, kindLabel, type Title } from "@/lib/catalog";
+import { formatDate, genreName, hrefFor, isNew, isRated, isUpcoming, kindLabel, metaLine, type Title } from "@/lib/catalog";
 import { cn } from "@/lib/utils";
 import { Artwork } from "@/components/ui/Artwork";
 import { Icon } from "@/components/ui/Icon";
@@ -14,6 +14,8 @@ interface Props {
 }
 
 export function PosterCard({ item, fluid = false, className }: Props) {
+  const upcoming = isUpcoming(item);
+  const fresh = isNew(item);
   return (
     <article
       className={cn(
@@ -24,20 +26,39 @@ export function PosterCard({ item, fluid = false, className }: Props) {
     >
       <div className="poster aspect-2/3">
         <Artwork item={item} className="absolute inset-0 size-full" />
-        <Link href={hrefFor(item)} className="absolute inset-0 z-1 rounded-[inherit]" aria-label={`${item.title} – ${kindLabel(item.kind)}, ${item.year}`} />
-        <div className="absolute right-2.5 top-2.5 z-10 translate-y-1 opacity-100 transition duration-300 md:opacity-0 md:group-hover:translate-y-0 md:group-hover:opacity-100 md:group-focus-within:translate-y-0 md:group-focus-within:opacity-100">
+        <Link href={hrefFor(item)} className="absolute inset-0 z-1 rounded-[inherit]" aria-label={`${item.title}, ${kindLabel(item.kind)}, ${upcoming ? "coming " + formatDate(item.released) : item.year}`} />
+        <div className="poster-actions absolute right-2.5 top-2.5 z-10">
           <MyListButton id={item.id} title={item.title} variant="card" />
         </div>
+
+        {/* Hover preview (pointer devices only) */}
+        <div className="poster-preview" aria-hidden="true">
+          <p className="flex items-center gap-2 text-[0.68rem] font-bold uppercase tracking-wide text-white/75">
+            <span className="rounded border border-white/35 px-1 py-px leading-tight">{item.maturity}</span>
+            <span className="truncate">{metaLine(item)}</span>
+          </p>
+          <p className="mt-2 line-clamp-3 text-xs leading-snug text-white/90">{item.synopsis}</p>
+          <ul className="mt-2.5 flex flex-wrap gap-1">
+            {item.genres.slice(0, 3).map((g) => (
+              <li key={g} className="rounded-full bg-white/15 px-2 py-0.5 text-[0.65rem] font-semibold text-white">{genreName(g)}</li>
+            ))}
+          </ul>
+        </div>
       </div>
+
       <div className="mt-3 px-0.5">
         <h3 className="truncate text-[0.95rem] font-bold leading-tight tracking-tight">{item.title}</h3>
-        <p className="mt-0.5 flex items-center gap-1.5 truncate text-xs text-ink-mute">
-          <span className="flex shrink-0 items-center gap-0.5 font-bold text-ink-soft">
-            <Icon name="star" size={11} className="text-[#f5b82e]" />
-            {item.score.toFixed(1)}
-          </span>
+        <p className="mt-1 flex items-center gap-1.5 text-xs text-ink-mute">
+          {upcoming && <span className="badge badge-soon">Soon</span>}
+          {fresh && <span className="badge badge-new">New</span>}
+          {isRated(item) && (
+            <span className="flex shrink-0 items-center gap-0.5 font-bold text-ink-soft">
+              <Icon name="star" size={11} className="text-[#f5b82e]" />
+              {item.score.toFixed(1)}
+            </span>
+          )}
           <span className="truncate">
-            {item.year} · {genreName(item.genres[0])}
+            {upcoming ? formatDate(item.released) : item.year} · {genreName(item.genres[0])}
           </span>
         </p>
       </div>

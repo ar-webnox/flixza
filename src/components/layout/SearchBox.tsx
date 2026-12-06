@@ -95,7 +95,7 @@ export function SearchBox({ className, autoFocus = false, onNavigate }: { classN
       </div>
 
       {showList && (
-        <div className="glass absolute left-0 right-0 top-[calc(100%+0.6rem)] z-50 min-w-[min(22rem,90vw)] overflow-hidden rounded-2xl p-1.5 shadow-[0_30px_60px_-20px_rgb(0_0_0/0.55)] md:left-auto md:w-[26rem]">
+        <div className="glass-panel absolute left-0 right-0 top-[calc(100%+0.6rem)] z-50 min-w-[min(22rem,90vw)] overflow-hidden rounded-2xl p-1.5 shadow-[0_30px_60px_-20px_rgb(0_0_0/0.55)] md:left-auto md:w-[26rem]">
           {results.length ? (
             <ul id={listId} role="listbox" aria-label="Search suggestions">
               {results.map((r, i) => (

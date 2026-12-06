@@ -151,6 +151,14 @@ h1, h2, h3, .font-display { font-family: var(--font-display); letter-spacing: -0
   border: 1px solid var(--line);
 }
 
+/* Floating panels (menus, dropdowns): near-opaque so they stay legible over any content, even when nested inside another blurred layer. */
+.glass-panel {
+  background: color-mix(in oklab, var(--surface) 98%, transparent);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  backdrop-filter: blur(24px) saturate(160%);
+  border: 1px solid var(--line-strong);
+}
+
 .text-gradient {
   background: linear-gradient(100deg, var(--violet) 0%, var(--magenta) 55%, var(--cyan) 120%);
   -webkit-background-clip: text;
@@ -207,6 +215,37 @@ h1, h2, h3, .font-display { font-family: var(--font-display); letter-spacing: -0
 
 /* ───────────────────────── Cards ───────────────────────── */
 
+/* Quick actions + hover preview. Touch devices (no hover) always see the actions and skip the preview. */
+.poster-actions { opacity: 1; }
+.poster-preview { display: none; }
+@media (hover: hover) {
+  .poster-actions { opacity: 0; transform: translateY(4px); transition: opacity 0.3s, transform 0.3s var(--ease-pulse); }
+  .group:hover .poster-actions, .group:focus-within .poster-actions { opacity: 1; transform: none; }
+}
+@media (hover: hover) and (pointer: fine) {
+  .poster-preview {
+    display: block; position: absolute; inset: auto 0 0 0; z-index: 3; pointer-events: none;
+    padding: 3.5rem 0.85rem 0.85rem; color: #fff;
+    background: linear-gradient(to top, rgb(5 4 10) 46%, rgb(5 4 10 / 0.9) 72%, transparent);
+    opacity: 0; transform: translateY(14px);
+    transition: opacity 0.35s ease, transform 0.45s var(--ease-pulse);
+  }
+  .group:hover .poster-preview, .group:focus-within .poster-preview { opacity: 1; transform: none; }
+}
+
+.badge {
+  display: inline-flex; align-items: center; gap: 0.25rem; height: 1.1rem; padding-inline: 0.45rem; border-radius: 999px;
+  font-size: 0.6rem; font-weight: 800; letter-spacing: 0.09em; text-transform: uppercase; white-space: nowrap; flex-shrink: 0;
+}
+.badge-new { color: #fff; background: linear-gradient(110deg, var(--magenta), var(--violet)); }
+.badge-soon { color: #04222a; background: var(--cyan); }
+[data-theme="light"] .badge-soon { color: #fff; }
+
+.skeleton {
+  background: linear-gradient(100deg, var(--surface-2) 30%, color-mix(in oklab, var(--surface-2) 78%, var(--violet) 22%) 50%, var(--surface-2) 70%);
+  background-size: 200% 100%; animation: shimmer 1.4s linear infinite;
+}
+
 .poster {
   position: relative; border-radius: 1.1rem; overflow: hidden; isolation: isolate;
   background: var(--surface-2);
@@ -235,6 +274,13 @@ dialog.flx-dialog {
   box-shadow: 0 40px 100px -20px rgb(0 0 0 / 0.7);
 }
 dialog.flx-dialog[open] { animation: dialog-in 0.35s var(--ease-pulse); }
+dialog.flx-sheet {
+  position: fixed; inset: auto 0 0 0; margin: 0; padding: 0; width: 100%; max-width: none; max-height: 88dvh; overflow: hidden;
+  border: 1px solid var(--line-strong); border-bottom: 0; border-radius: 1.75rem 1.75rem 0 0;
+  background: var(--surface); color: var(--ink); box-shadow: 0 -30px 80px -20px rgb(0 0 0 / 0.7);
+}
+dialog.flx-sheet[open] { animation: sheet-in 0.4s var(--ease-pulse); display: flex; flex-direction: column; }
+dialog.flx-sheet::backdrop { background: rgb(5 3 12 / 0.65); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
 dialog.flx-dialog::backdrop { background: rgb(5 3 12 / 0.7); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
 
 /* ───────────────────────── Motion ───────────────────────── */
@@ -248,6 +294,8 @@ dialog.flx-dialog::backdrop { background: rgb(5 3 12 / 0.7); -webkit-backdrop-fi
   70% { box-shadow: 0 0 0 9px transparent; }
   100% { box-shadow: 0 0 0 0 transparent; }
 }
+@keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+@keyframes sheet-in { from { transform: translateY(100%); } to { transform: none; } }
 @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
 @keyframes dialog-in { from { opacity: 0; transform: translateY(16px) scale(0.97); } to { opacity: 1; transform: none; } }
 @keyframes flicker { 0%, 100% { opacity: 1; } 46% { opacity: 1; } 48% { opacity: 0.35; } 50% { opacity: 1; } 78% { opacity: 0.6; } 80% { opacity: 1; } }

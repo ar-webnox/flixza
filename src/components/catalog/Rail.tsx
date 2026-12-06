@@ -2,10 +2,12 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
-import { Icon } from "@/components/ui/Icon";
+import { Icon, type IconName } from "@/components/ui/Icon";
 import { cn } from "@/lib/utils";
 
 interface RailProps {
+  id?: string;
+  icon?: IconName;
   title: string;
   eyebrow?: string;
   href?: string;
@@ -14,7 +16,7 @@ interface RailProps {
   className?: string;
 }
 
-export function Rail({ title, eyebrow, href, hrefLabel = "See all", children, className }: RailProps) {
+export function Rail({ id, icon, title, eyebrow, href, hrefLabel = "See all", children, className }: RailProps) {
   const scroller = useRef<HTMLDivElement>(null);
   const [edge, setEdge] = useState({ start: true, end: false });
 
@@ -39,10 +41,15 @@ export function Rail({ title, eyebrow, href, hrefLabel = "See all", children, cl
   };
 
   return (
-    <section className={cn("group/rail relative", className)} aria-label={title}>
+    <section id={id} className={cn("group/rail relative scroll-mt-28", className)} aria-label={title}>
       <div className="wrap mb-4 flex items-end justify-between gap-4 md:mb-5">
         <div>
-          {eyebrow && <p className="eyebrow mb-1.5 text-violet">{eyebrow}</p>}
+          {eyebrow && (
+            <p className="eyebrow mb-1.5 text-violet">
+              {icon && <Icon name={icon} size={14} />}
+              {eyebrow}
+            </p>
+          )}
           <h2 className="text-xl font-extrabold sm:text-2xl md:text-[1.7rem]">{title}</h2>
         </div>
         {href && (

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { genreName, hrefFor, kindLabel, metaLine, type Title } from "@/lib/catalog";
+import { usePrefs } from "@/lib/prefs";
 import { usePrefersReducedMotion } from "@/lib/useReducedMotion";
 import { cn } from "@/lib/utils";
 import { Artwork } from "@/components/ui/Artwork";
@@ -16,8 +17,9 @@ export function Hero({ items }: { items: Title[] }) {
   const [index, setIndex] = useState(0);
   const [hold, setHold] = useState(false);
   const reduced = usePrefersReducedMotion();
+  const { prefs } = usePrefs();
   const count = items.length;
-  const auto = !hold && !reduced && count > 1;
+  const auto = prefs.heroAutoplay && !hold && !reduced && count > 1;
 
   const go = useCallback((n: number) => setIndex(((n % count) + count) % count), [count]);
 

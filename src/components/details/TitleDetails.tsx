@@ -5,6 +5,7 @@ import { crewOf } from "@/lib/people";
 import { recommendedTitles, sameCast, similarTitles } from "@/lib/recommend";
 import { Artwork } from "@/components/ui/Artwork";
 import { Icon } from "@/components/ui/Icon";
+import { FavoriteButton } from "@/components/ui/FavoriteButton";
 import { MyListButton } from "@/components/ui/MyListButton";
 import { PlayButton } from "@/components/ui/PlayButton";
 import { ShareButton } from "@/components/ui/ShareButton";
@@ -15,6 +16,7 @@ import { DetailsNav, type DetailsNavItem } from "./DetailsNav";
 import { Episodes } from "./Episodes";
 import { RatingPanel } from "./RatingPanel";
 import { TrailerButton } from "./TrailerButton";
+import { ViewTracker } from "./ViewTracker";
 
 export function TitleDetails({ item }: { item: Title }) {
   const isMovie = item.kind === "movie";
@@ -47,6 +49,7 @@ export function TitleDetails({ item }: { item: Title }) {
 
   return (
     <>
+      <ViewTracker id={item.id} />
       <div className="relative isolate overflow-hidden">
         <Artwork item={item} variant="backdrop" preserveAspectRatio="xMaxYMid slice" className="absolute inset-0 -z-20 size-full" />
         <div className="absolute inset-0 -z-10 bg-linear-to-t from-bg via-bg/80 to-bg/30" />
@@ -98,6 +101,7 @@ export function TitleDetails({ item }: { item: Title }) {
                 )}
                 <TrailerButton item={item} />
                 <MyListButton id={item.id} title={item.title} />
+                <FavoriteButton id={item.id} title={item.title} variant="glass" />
                 <ShareButton title={item.title} />
               </div>
               <ul className="anim-up d4 mt-6 flex flex-wrap gap-2">

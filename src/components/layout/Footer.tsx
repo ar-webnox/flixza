@@ -5,8 +5,9 @@ import { ThemeSegmented } from "@/components/ui/ThemeSwitcher";
 
 const COLS: Array<{ title: string; links: Array<[string, string]> }> = [
   { title: "Browse", links: [["Explore", "/explore"], ["Movies", "/movies"], ["TV Shows", "/tv"], ["Anime", "/anime"], ["Genres", "/genres"]] },
-  { title: "Discover", links: [["Trending now", "/explore?sort=trending"], ["Top rated", "/explore?sort=top"], ["Coming soon", "/explore?status=upcoming&sort=soonest"], ["Recently added", "/explore?sort=added"], ["My List", "/my-list"]] },
-  { title: "Genres", links: [...GENRES.slice(0, 5).map((g): [string, string] => [g.name, `/genres/${g.slug}`]), ["All genres", "/genres"]] },
+  { title: "Discover", links: [["Trending now", "/explore?sort=trending"], ["Top rated", "/explore?sort=top"], ["Coming soon", "/explore?status=upcoming&sort=soonest"], ["Recently added", "/explore?sort=added"]] },
+  { title: "Library", links: [["My List", "/my-list"], ["Favorites", "/my-list?tab=favorites"], ["Recently viewed", "/my-list?tab=recent"], ["Search", "/search"], ["Preferences", "/settings"]] },
+  { title: "Genres", links: [...GENRES.slice(0, 4).map((g): [string, string] => [g.name, `/genres/${g.slug}`]), ["All genres", "/genres"]] },
 ];
 
 export function Footer() {
@@ -20,7 +21,7 @@ export function Footer() {
             <p className="mt-5 text-ink-soft">Discover what to watch next. Movies, series and anime – curated with a pulse.</p>
             <div className="mt-6"><ThemeSegmented /></div>
           </div>
-          <nav aria-label="Footer" className="grid grid-cols-2 gap-8 sm:grid-cols-3">
+          <nav aria-label="Footer" className="grid grid-cols-2 gap-8 sm:grid-cols-4">
             {COLS.map((c) => (
               <div key={c.title}>
                 <h2 className="eyebrow mb-4 font-sans!">{c.title}</h2>

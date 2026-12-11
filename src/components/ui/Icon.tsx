@@ -31,6 +31,9 @@ const PATHS = {
   pause: <><rect x="6.5" y="5" width="4" height="14" rx="1.2" fill="currentColor" /><rect x="13.5" y="5" width="4" height="14" rx="1.2" fill="currentColor" /></>,
   replay: <><path d="M4 12a8 8 0 1 0 2.6-5.9" /><path d="M4 4.5v4h4" /></>,
   shield: <path d="M12 3.5 5 6v5.5c0 4.2 2.8 7.4 7 9 4.2-1.6 7-4.8 7-9V6l-7-2.5Z" />,
+  heart: <path d="M12 20.4s-7.6-4.6-7.6-10.3A4.3 4.3 0 0 1 12 7.5a4.3 4.3 0 0 1 7.6 2.6c0 5.7-7.6 10.3-7.6 10.3Z" />,
+  history: <><path d="M4 12a8 8 0 1 0 2.4-5.7" /><path d="M4 4.5v4h4" /><path d="M12 8v4.2l2.6 1.6" /></>,
+  alert: <><path d="M12 4 3 19.5h18L12 4Z" /><path d="M12 10v4.2M12 17v.1" /></>,
   compass: <><circle cx="12" cy="12" r="8.5" /><path d="m15.6 8.4-2.1 5.1-5.1 2.1 2.1-5.1 5.1-2.1Z" /></>,
   filter: <><path d="M4 7h9M17 7h3M4 17h3M11 17h9" /><circle cx="15" cy="7" r="2" /><circle cx="9" cy="17" r="2" /></>,
   flame: <path d="M12 3c.5 3.3 4.6 5 4.6 9.3A4.6 4.6 0 0 1 12 17a4.6 4.6 0 0 1-4.6-4.7c0-1.9.9-3.2 1.9-4.1.2 1.5.8 2.1 1.6 2.3C10.5 7.6 10.9 5.1 12 3ZM9.5 20.2h5" />,
@@ -45,15 +48,17 @@ interface IconProps {
   size?: number;
   className?: string;
   strokeWidth?: number;
+  /** Fill the shape (hearts, bookmarks) instead of outlining it. */
+  filled?: boolean;
 }
 
-export function Icon({ name, size = 20, className, strokeWidth = 1.8 }: IconProps) {
+export function Icon({ name, size = 20, className, strokeWidth = 1.8, filled = false }: IconProps) {
   return (
     <svg
       width={size}
       height={size}
       viewBox="0 0 24 24"
-      fill="none"
+      fill={filled ? "currentColor" : "none"}
       stroke="currentColor"
       strokeWidth={strokeWidth}
       strokeLinecap="round"

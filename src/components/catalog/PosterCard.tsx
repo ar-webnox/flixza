@@ -3,7 +3,9 @@ import { formatDate, genreName, hrefFor, isNew, isRated, isUpcoming, kindLabel, 
 import { cn } from "@/lib/utils";
 import { Artwork } from "@/components/ui/Artwork";
 import { Icon } from "@/components/ui/Icon";
+import { FavoriteButton } from "@/components/ui/FavoriteButton";
 import { MyListButton } from "@/components/ui/MyListButton";
+import type { ReactNode } from "react";
 
 interface Props {
   item: Title;
@@ -11,9 +13,13 @@ interface Props {
   fluid?: boolean;
   priority?: boolean;
   className?: string;
+  /** Short line under the meta row, e.g. why a search result matched. */
+  note?: string;
+  /** Extra round button stacked under the standard actions (e.g. remove from history). */
+  extraAction?: ReactNode;
 }
 
-export function PosterCard({ item, fluid = false, className }: Props) {
+export function PosterCard({ item, fluid = false, className, note, extraAction }: Props) {
   const upcoming = isUpcoming(item);
   const fresh = isNew(item);
   return (
@@ -27,8 +33,10 @@ export function PosterCard({ item, fluid = false, className }: Props) {
       <div className="poster aspect-2/3">
         <Artwork item={item} className="absolute inset-0 size-full" />
         <Link href={hrefFor(item)} className="absolute inset-0 z-1 rounded-[inherit]" aria-label={`${item.title}, ${kindLabel(item.kind)}, ${upcoming ? "coming " + formatDate(item.released) : item.year}`} />
-        <div className="poster-actions absolute right-2.5 top-2.5 z-10">
+        <div className="poster-actions absolute right-2.5 top-2.5 z-10 flex flex-col gap-2">
           <MyListButton id={item.id} title={item.title} variant="card" />
+          <FavoriteButton id={item.id} title={item.title} />
+          {extraAction}
         </div>
 
         {/* Hover preview (pointer devices only) */}
@@ -61,6 +69,7 @@ export function PosterCard({ item, fluid = false, className }: Props) {
             {upcoming ? formatDate(item.released) : item.year} · {genreName(item.genres[0])}
           </span>
         </p>
+        {note && <p className="mt-1 truncate text-xs font-semibold text-violet">{note}</p>}
       </div>
     </article>
   );

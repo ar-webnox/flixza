@@ -1,4 +1,3 @@
-import { crewOf } from "./people";
 import type { Trailer } from "./trailers";
 import { hashString } from "./utils";
 
@@ -614,31 +613,6 @@ export function related(t: Title, limit = 12): Title[] {
     .sort((a, b) => b.s - a.s || b.o.score - a.o.score)
     .slice(0, limit)
     .map((x) => x.o);
-}
-
-export function search(query: string): Title[] {
-  const q = query.trim().toLowerCase();
-  if (!q) return [];
-  const terms = q.split(/\s+/);
-  return CATALOG.map((t) => {
-    const name = t.title.toLowerCase();
-    const hay = [t.tagline, t.synopsis, t.creator, t.studio ?? "", ...t.cast, ...crewOf(t).map((c) => c.name), ...t.genres.map(genreName), kindLabel(t.kind)]
-      .join(" ")
-      .toLowerCase();
-    let s = 0;
-    if (name === q) s += 100;
-    else if (name.startsWith(q)) s += 60;
-    else if (name.includes(q)) s += 40;
-    for (const term of terms) {
-      if (name.includes(term)) s += 12;
-      else if (hay.includes(term)) s += 4;
-      else return { t, s: 0 };
-    }
-    return { t, s };
-  })
-    .filter((x) => x.s > 0)
-    .sort((a, b) => b.s - a.s || b.t.score - a.t.score)
-    .map((x) => x.t);
 }
 
 const WORDS_A = ["Silent", "Hollow", "Burning", "Paper", "Glass", "Midnight", "Distant", "Broken", "Velvet", "Electric", "Crimson", "Last", "Hidden", "Fading", "Golden", "Static"];

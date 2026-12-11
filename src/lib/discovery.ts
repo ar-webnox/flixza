@@ -13,7 +13,7 @@ export const PAGE_SIZE = 18;
 /* ───────────────────────── Filter model ───────────────────────── */
 
 export type TypeFilter = Kind | "all";
-export type SortKey = "popular" | "trending" | "top" | "newest" | "added" | "soonest" | "az" | "za";
+export type SortKey = "popular" | "trending" | "top" | "newest" | "added" | "soonest" | "az" | "za" | "relevance";
 export type AgeGroup = "all" | "family" | "teen" | "mature";
 export type StatusFilter = "all" | "available" | "upcoming";
 export type MatchMode = "any" | "all";
@@ -51,6 +51,12 @@ export const SORT_OPTIONS: Array<{ value: SortKey; label: string; hint: string }
   { value: "soonest", label: "Releasing soonest", hint: "Next up first" },
   { value: "az", label: "Title A to Z", hint: "Alphabetical" },
   { value: "za", label: "Title Z to A", hint: "Reverse alphabetical" },
+];
+
+/** Sort choices on the search page. "Relevance" keeps the engine's ranking. */
+export const SEARCH_SORT_OPTIONS: Array<{ value: SortKey; label: string; hint: string }> = [
+  { value: "relevance", label: "Best match", hint: "Most relevant first" },
+  ...SORT_OPTIONS.filter((o) => ["popular", "top", "newest", "az"].includes(o.value)),
 ];
 
 export const TYPE_OPTIONS: Array<{ value: TypeFilter; label: string }> = [
@@ -95,29 +101,30 @@ export function ageGroupOf(maturity: string): AgeGroup | "unrated" {
 
 /* ───────────────────────── Filtering & sorting ───────────────────────── */
 
+/** Whether a title passes every narrowing filter (type, genre, year, rating, age, availability). */
+export function matchesFilters(t: Title, f: Filters): boolean {
+  if (f.type !== "all" && t.kind !== f.type) return false;
+  if (f.genres.length) {
+    const hit = f.match === "all" ? f.genres.every((g) => t.genres.includes(g)) : f.genres.some((g) => t.genres.includes(g));
+    if (!hit) return false;
+  }
+  if (f.year !== null && t.year !== f.year) return false;
+  if (f.rating > 0 && t.score < f.rating) return false;
+  if (f.age !== "all" && ageGroupOf(t.maturity) !== f.age) return false;
+  if (f.status === "available" && isUpcoming(t)) return false;
+  if (f.status === "upcoming" && !isUpcoming(t)) return false;
+  return true;
+}
+
 export function applyFilters(pool: readonly Title[], f: Filters): Title[] {
-  return sortTitles(
-    pool.filter((t) => {
-      if (f.type !== "all" && t.kind !== f.type) return false;
-      if (f.genres.length) {
-        const hit = f.match === "all" ? f.genres.every((g) => t.genres.includes(g)) : f.genres.some((g) => t.genres.includes(g));
-        if (!hit) return false;
-      }
-      if (f.year !== null && t.year !== f.year) return false;
-      if (f.rating > 0 && t.score < f.rating) return false;
-      if (f.age !== "all" && ageGroupOf(t.maturity) !== f.age) return false;
-      if (f.status === "available" && isUpcoming(t)) return false;
-      if (f.status === "upcoming" && !isUpcoming(t)) return false;
-      return true;
-    }),
-    f.sort,
-  );
+  return sortTitles(pool.filter((t) => matchesFilters(t, f)), f.sort);
 }
 
 export function sortTitles(items: readonly Title[], sort: SortKey): Title[] {
   const list = [...items];
   const byTitle = (a: Title, b: Title) => a.title.localeCompare(b.title);
   switch (sort) {
+    case "relevance": return list;
     case "popular": return list.sort((a, b) => b.popularity - a.popularity || byTitle(a, b));
     case "trending": return list.sort((a, b) => b.trend - a.trend || b.popularity - a.popularity);
     case "top": return list.sort((a, b) => b.score - a.score || b.popularity - a.popularity);
@@ -135,7 +142,7 @@ interface ParamSource {
   get(name: string): string | null;
 }
 
-const SORTS = new Set<string>(SORT_OPTIONS.map((o) => o.value));
+const SORTS = new Set<string>([...SORT_OPTIONS.map((o) => o.value), "relevance"]);
 const GENRE_SLUGS = new Set<string>(GENRES.map((g) => g.slug));
 
 /** Parse and validate filters from URL params. Unknown or malformed values fall back to defaults. */

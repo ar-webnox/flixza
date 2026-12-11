@@ -6,7 +6,9 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { GENRES } from "@/lib/catalog";
 import { DESKTOP_NAV, DISCOVER_LINKS, NAV, isActive } from "@/lib/nav";
+import { useFavorites } from "@/lib/favorites";
 import { useHydrated, useMyList } from "@/lib/myList";
+import { useRecent } from "@/lib/viewHistory";
 import { cn } from "@/lib/utils";
 import { Logo } from "@/components/brand/Logo";
 import { Icon } from "@/components/ui/Icon";
@@ -25,7 +27,22 @@ function ListCount({ className }: { className?: string }) {
   );
 }
 
+function Count({ n }: { n: number }) {
+  const hydrated = useHydrated();
+  if (!hydrated || n === 0) return null;
+  return <span className="ml-auto rounded-full bg-surface-2 px-2 py-0.5 text-xs font-bold tabular-nums text-ink-soft">{n}</span>;
+}
+
 function ProfileMenu() {
+  const list = useMyList().ids.length;
+  const favs = useFavorites().ids.length;
+  const recent = useRecent().ids.length;
+  const links = [
+    { href: "/my-list", label: "My List", icon: "bookmark" as const, n: list },
+    { href: "/my-list?tab=favorites", label: "Favorites", icon: "heart" as const, n: favs },
+    { href: "/my-list?tab=recent", label: "Recently viewed", icon: "history" as const, n: recent },
+    { href: "/settings", label: "Preferences", icon: "sliders" as const, n: 0 },
+  ];
   return (
     <Popover
       label="Profile menu"
@@ -37,17 +54,14 @@ function ProfileMenu() {
         <div>
           <div className="px-3 pb-3 pt-2.5">
             <p className="text-sm font-bold">Guest viewer</p>
-            <p className="mt-0.5 text-xs leading-snug text-ink-mute">Accounts and profiles arrive in a later step. Your list is saved on this device.</p>
+            <p className="mt-0.5 text-xs leading-snug text-ink-mute">Accounts arrive in a later step. Your library and preferences are saved on this device.</p>
           </div>
           <div className="border-t border-line pt-1.5">
-            {[
-              { href: "/my-list", label: "My List", icon: "bookmark" as const },
-              { href: "/genres", label: "Browse genres", icon: "grid" as const },
-              { href: "/search", label: "Search", icon: "search" as const },
-            ].map((l) => (
+            {links.map((l) => (
               <Link key={l.href} href={l.href} onClick={close} className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-ink-soft transition hover:bg-violet/10 hover:text-ink">
                 <Icon name={l.icon} size={17} />
                 {l.label}
+                <Count n={l.n} />
               </Link>
             ))}
           </div>
@@ -230,6 +244,7 @@ export function Header() {
               transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
               className="wrap grid gap-8 pb-28 pt-6 md:grid-cols-2 md:gap-12 md:pt-10"
             >
+              <SearchBox className="md:hidden md:col-span-2" onNavigate={() => setMenu(false)} />
               <nav aria-label="Menu">
                 <p className="eyebrow mb-3">Explore</p>
                 <ul className="grid gap-1.5">
@@ -262,6 +277,14 @@ export function Header() {
                         <Link href={`/genres/${g.slug}`} className="chip">{g.name}</Link>
                       </li>
                     ))}
+                  </ul>
+                </div>
+                <div>
+                  <p className="eyebrow mb-3">Your library</p>
+                  <ul className="flex flex-wrap gap-2">
+                    <li><Link href="/my-list?tab=favorites" className="chip"><Icon name="heart" size={14} />Favorites</Link></li>
+                    <li><Link href="/my-list?tab=recent" className="chip"><Icon name="history" size={14} />Recently viewed</Link></li>
+                    <li><Link href="/settings" className="chip"><Icon name="sliders" size={14} />Preferences</Link></li>
                   </ul>
                 </div>
                 <div>

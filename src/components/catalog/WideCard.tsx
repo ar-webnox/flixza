@@ -3,6 +3,7 @@ import { formatDate, genreName, hrefFor, isUpcoming, kindLabel, type Title } fro
 import { cn } from "@/lib/utils";
 import { Artwork } from "@/components/ui/Artwork";
 import { Icon } from "@/components/ui/Icon";
+import { FavoriteButton } from "@/components/ui/FavoriteButton";
 import { MyListButton } from "@/components/ui/MyListButton";
 
 interface Props {
@@ -26,8 +27,9 @@ export function WideCard({ item, caption = "release", className }: Props) {
           <Icon name="calendar" size={12} />
           {label}
         </span>
-        <div className="poster-actions absolute right-3 top-3 z-10">
+        <div className="poster-actions absolute right-3 top-3 z-10 flex gap-2">
           <MyListButton id={item.id} title={item.title} variant="card" />
+          <FavoriteButton id={item.id} title={item.title} />
         </div>
         <div className="pointer-events-none absolute inset-x-0 bottom-0 z-2 p-4">
           <p className="text-[0.65rem] font-bold uppercase tracking-[0.14em] text-white/70">

@@ -7,6 +7,7 @@ import { Rail } from "@/components/catalog/Rail";
 import { TopTenRail } from "@/components/catalog/TopTenRail";
 import { WideCard } from "@/components/catalog/WideCard";
 import { Hero } from "@/components/home/Hero";
+import { PersonalRails } from "@/components/home/PersonalRails";
 import { Spotlight } from "@/components/home/Spotlight";
 
 export default function HomePage() {
@@ -29,6 +30,8 @@ export default function HomePage() {
         <Rail icon="flame" title="Trending now" eyebrow="Right now" href="/explore?sort=trending" hrefLabel="Explore">
           {sectionTrending().map((t) => <PosterCard key={t.id} item={t} />)}
         </Rail>
+
+        <PersonalRails />
 
         <TopTenRail items={topTen()} />
 

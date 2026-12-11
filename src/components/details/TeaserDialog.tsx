@@ -58,7 +58,14 @@ export function TeaserDialog({ open, onClose, item }: { open: boolean; onClose: 
 
   useEffect(() => {
     if (!open || !playing) return;
-    const id = setInterval(() => setT((v) => Math.min(total, v + TICK)), TICK);
+    // Advance by real elapsed time so timer jitter or a throttled tab never stretches the timeline.
+    let last = performance.now();
+    const id = setInterval(() => {
+      const now = performance.now();
+      const dt = now - last;
+      last = now;
+      setT((v) => Math.min(total, v + dt));
+    }, TICK);
     return () => clearInterval(id);
   }, [open, playing, total]);
 

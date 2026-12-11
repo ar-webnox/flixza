@@ -1,9 +1,9 @@
-# FLIXZA – Step 03: Movie & Series Experience
+# FLIXZA – Step 04: Search, Library & Preferences
 
 Premium movie, TV and anime discovery. Design language: **NEON PULSE**
 (electric violet · subtle magenta · controlled cyan, on a cinematic dark theme with a matching light theme).
 
-> Step 01 was the brand + UI foundation, Step 02 the discovery experience, Step 03 the title details.
+> Step 01 was the brand + UI foundation, Step 02 the discovery experience, Step 03 the title details, Step 04 search, library and preferences.
 > There is **no video playback** and no real catalogue – all 56 titles, cast, studios and artwork
 > are fictional and generated in code.
 
@@ -33,7 +33,7 @@ Version ranges in `package.json` are caret ranges – run `npm outdated` to see 
 
 ## Pages
 `/` Home · `/movies` · `/tv` · `/anime` · `/explore` · `/genres` (directory) · `/genres/[slug]` ·
-`/my-list` · `/search` · `/movie/[slug]` · `/tv/[slug]` (series and anime) · custom 404.
+`/my-list` (library) · `/search` · `/settings` · `/movie/[slug]` · `/tv/[slug]` (series and anime) · custom 404.
 
 ## Discovery (Step 02)
 - **Movies / TV Shows / Anime** open with five editorial rails (Trending, Coming soon, Popular, Top rated,
@@ -47,6 +47,29 @@ Version ranges in `package.json` are caret ranges – run `npm outdated` to see 
 - Cards show a hover preview on pointer devices; touch devices keep quick actions visible.
 - Phones get a bottom-sheet filter panel; desktop gets a sticky dropdown toolbar.
 - The header **Browse** menu links to Explore, the curated collections and every genre.
+
+## Search, library and preferences (Step 04)
+- **Instant search** (`src/lib/search.ts`): ranked matching across titles, cast, crew, studios, genres, formats,
+  years and synopsis text. Every word must match, prefixes count, accents are ignored and small typos are forgiven
+  ("neon meridan", "skyforge acadmy"). Typical queries cost well under a millisecond.
+- **Header suggestions**: grouped Titles, People and Genres with highlighted matches and a reason line
+  ("Cast: Tamsin Rhodes"), "Did you mean", recent searches (removable) and trending ideas on an empty field.
+  Arrow keys, Enter, Delete (on a recent search), Escape, `/` and Ctrl/Cmd+K all work.
+- **Search page**: results appear as you type and the query and filters live in the URL. Filter by type
+  (movies, TV shows, anime), genres (any or all), year, rating, age and availability and sort by best match,
+  popular, top rated, newest or A to Z. A People strip links to everyone matching the query.
+- **My Library** (`/my-list`): tabs for **My List** (watchlist), **Favorites** and **Recently viewed**, each with
+  counts, type filters, sorting and a two-step Clear. Cards carry a bookmark and a heart; every change shows a
+  toast with **Undo**. Saved lists from earlier steps keep working (same storage key).
+- **Preferences** (`/settings`): theme, poster density, hover previews, default sort, hero autoplay, remember
+  history and searches, per-type data counts with clear buttons, reset and clear everything. Display preferences
+  are applied before first paint, so there is no flash.
+- **States**: shared empty states, loading skeletons (`loading.tsx` and Suspense fallbacks), a route error
+  boundary (`error.tsx`) and `global-error.tsx`. If the browser blocks storage the app keeps working for the
+  session and says so, instead of failing silently.
+
+All personal data is stored in this browser under `flixza:*` keys, validated on read (corrupt values fall back
+to defaults) and synced between tabs. Nothing leaves the device.
 
 ## Details pages (Step 03)
 `/movie/[slug]` and `/tv/[slug]` (series and anime) share one layout:
@@ -86,13 +109,14 @@ src/components/
   layout/           Header, SearchBox, MobileTabBar, Footer
   home/             Hero carousel, editorial Spotlight
   catalog/          PosterCard, WideCard, Rail, DiscoverySections, Explorer (+ FilterSheet, GenreMultiSelect),
-                    GenreDirectory, CollectionTiles, KindPage, SearchView, MyListView
+                    GenreDirectory, CollectionTiles, KindPage, FilterBar, SearchView, LibraryView
   details/          TitleDetails, Episodes, DetailsNav, RatingPanel, CastCrew,
                     TrailerButton, TeaserDialog, TrailerDialog
   ui/               Icon set, procedural Artwork, Popover, ThemeSwitcher, buttons
-src/lib/            catalog (demo data + search), discovery (filters, sorts, URL params, sections),
+src/lib/            catalog (demo data), search (engine, suggestions, highlighting), discovery (filters, sorts, URL params, sections),
                     episodes (seasons, air dates, next up), people (cast and crew), recommend, ratings,
-                    trailers (safe embed URLs), watched store,
+                    trailers (safe embed URLs), storage (persisted stores), prefs, myList, favorites,
+                    viewHistory, searchHistory, watched, toast, themeScript,
                     theme store, My List store, nav
 public/             icons, favicon.ico, og.png, sw.js, offline.html
 scripts/            generate-icons.mjs
@@ -115,4 +139,5 @@ scripts/            generate-icons.mjs
 - Upcoming titles can be saved to My List but have no reminders or notifications yet.
 - Episode titles and synopses, crew beyond the first credit and audience/critic percentages are generated placeholders.
 - No fictional title has a real trailer. The provider embed path is built and tested but ships with no data.
-- Watched progress is stored in the browser only; there is no sync across devices.
+- Watched progress, lists, favorites, history and preferences are stored in the browser only; there is no sync across devices.
+- Search runs in the browser over the in-memory demo catalogue; a real API would move ranking server-side.

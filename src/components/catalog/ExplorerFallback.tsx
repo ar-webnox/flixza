@@ -11,7 +11,7 @@ export function ExplorerFallback({ base = {}, id = "browse" }: { base?: Partial<
   return (
     <section id={id} className="wrap scroll-mt-24" aria-label="Browse all titles" aria-busy="true">
       <div className="skeleton h-14 rounded-2xl" aria-hidden="true" />
-      <ul className="mt-9 grid grid-cols-2 gap-x-4 gap-y-9 sm:grid-cols-3 md:grid-cols-4 md:gap-x-5 lg:grid-cols-5 xl:grid-cols-6">
+      <ul className="poster-grid mt-9">
         {items.map((t) => (
           <li key={t.id}><PosterCard item={t} fluid /></li>
         ))}

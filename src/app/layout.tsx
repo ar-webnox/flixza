@@ -1,10 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Plus_Jakarta_Sans } from "next/font/google";
-import { THEME_INIT_SCRIPT } from "@/lib/theme";
+import { THEME_INIT_SCRIPT } from "@/lib/themeScript";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { MobileTabBar } from "@/components/layout/MobileTabBar";
+import { PrefsApplier } from "@/components/ui/PrefsApplier";
 import { PwaRegister } from "@/components/ui/PwaRegister";
+import { ToastHost } from "@/components/ui/ToastHost";
 import "./globals.css";
 
 const display = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-bricolage", display: "swap" });
@@ -61,6 +63,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main id="main" className="min-h-dvh">{children}</main>
         <Footer />
         <MobileTabBar />
+        <ToastHost />
+        <PrefsApplier />
         <PwaRegister />
       </body>
     </html>

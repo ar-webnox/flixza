@@ -1,15 +1,12 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { THEME_COLORS, THEME_KEY } from "./themeScript";
+
+export { THEME_COLORS, THEME_KEY };
 
 export type ThemePref = "light" | "dark" | "system";
 export type ResolvedTheme = "light" | "dark";
-
-export const THEME_KEY = "flixza-theme";
-export const THEME_COLORS: Record<ResolvedTheme, string> = { dark: "#07060c", light: "#f7f5fc" };
-
-/** Runs before first paint (inlined in <head>) to avoid a theme flash. */
-export const THEME_INIT_SCRIPT = `(function(){try{var p=localStorage.getItem("${THEME_KEY}")||"system";var d=p==="dark"||(p!=="light"&&window.matchMedia("(prefers-color-scheme: dark)").matches);var r=d?"dark":"light";var e=document.documentElement;e.dataset.theme=r;e.style.colorScheme=r;}catch(_){document.documentElement.dataset.theme="dark";}})();`;
 
 const listeners = new Set<() => void>();
 const emit = () => listeners.forEach((l) => l());

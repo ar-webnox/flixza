@@ -13,9 +13,9 @@ function ScoreRing({ score }: { score: number }) {
       <svg viewBox="0 0 100 100" className="size-full -rotate-90">
         <defs>
           <linearGradient id={`${id}g`} x1="0" y1="0" x2="1" y2="1">
-            <stop stopColor="#f0b64a" />
-            <stop offset="0.6" stopColor="#8fcfc0" />
-            <stop offset="1" stopColor="#8fcfc0" />
+            <stop stopColor="#aa9bff" />
+            <stop offset="0.6" stopColor="#72b4ff" />
+            <stop offset="1" stopColor="#72b4ff" />
           </linearGradient>
         </defs>
         <circle cx="50" cy="50" r={r} fill="none" stroke="var(--line-strong)" strokeWidth="8" />

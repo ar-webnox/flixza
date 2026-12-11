@@ -50,7 +50,7 @@ function EpisodeCard({ item, season, ep, watched, onToggle, onPlay }: CardProps)
         )}
         <span className="absolute bottom-1.5 right-1.5 rounded bg-black/65 px-1.5 py-0.5 text-[0.65rem] font-bold text-white">{ep.runtime}</span>
         {watched && (
-          <span className="absolute left-1.5 top-1.5 grid size-6 place-items-center rounded-full bg-accent text-white shadow-[0_0_14px_var(--accent)]">
+          <span className="absolute left-1.5 top-1.5 grid size-6 place-items-center rounded-full bg-accent text-on-accent shadow-[0_0_14px_var(--accent)]">
             <Icon name="check" size={13} strokeWidth={3} />
           </span>
         )}

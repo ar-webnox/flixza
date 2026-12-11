@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { GENRES, featured, titlesById, topTen } from "@/lib/catalog";
+import { featured, titlesById, topTen } from "@/lib/catalog";
 import { sectionPopular, sectionRecent, sectionTopRated, sectionTrending, sectionUpcoming } from "@/lib/discovery";
 import { GenreTiles } from "@/components/catalog/GenreTiles";
 import { PosterCard } from "@/components/catalog/PosterCard";
@@ -17,16 +17,6 @@ export default function HomePage() {
     <>
       <Hero items={featured()} />
       <div className="flex flex-col gap-16 pb-4 pt-8 md:gap-24 md:pt-12">
-        <nav aria-label="Browse by genre" className="wrap">
-          <div className="no-scrollbar -mx-5 flex gap-2.5 overflow-x-auto px-5 py-1 md:mx-0 md:flex-wrap md:overflow-visible md:px-0">
-            <span className="eyebrow mr-2 hidden shrink-0 self-center md:inline-flex">Jump into</span>
-            {GENRES.slice(0, 10).map((g) => (
-              <Link key={g.slug} href={`/genres/${g.slug}`} className="chip">{g.name}</Link>
-            ))}
-            <Link href="/genres" className="chip" data-active="true">All {GENRES.length} genres</Link>
-          </div>
-        </nav>
-
         <Rail icon="flame" title="Trending now" eyebrow="Right now" href="/explore?sort=trending" hrefLabel="Explore">
           {sectionTrending().map((t) => <PosterCard key={t.id} item={t} />)}
         </Rail>

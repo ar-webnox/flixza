@@ -14,7 +14,7 @@ interface Collection {
 }
 
 const COLLECTIONS: Collection[] = [
-  { href: "/explore?sort=trending", title: "Trending now", blurb: "Rising fastest this week", icon: "flame", colors: ["#e3a02c", "#8fcfc0"], items: sectionTrending(undefined, 3) },
+  { href: "/explore?sort=trending", title: "Trending now", blurb: "Rising fastest this week", icon: "flame", colors: ["#8d7af5", "#72b4ff"], items: sectionTrending(undefined, 3) },
   { href: "/explore?sort=top", title: "Top rated", blurb: "The highest scores on FLIXZA", icon: "trophy", colors: ["#1d4ed8", "#7c3aed"], items: sectionTopRated(undefined, 3) },
   { href: "/explore?status=upcoming&sort=soonest", title: "Coming soon", blurb: "Premieres on the calendar", icon: "calendar", colors: ["#0e7490", "#4f46e5"], items: sectionUpcoming(undefined, 3) },
   { href: "/explore?sort=added", title: "Recently added", blurb: "Fresh to the catalogue", icon: "clock", colors: ["#be185d", "#ea580c"], items: sectionRecent(undefined, 3) },

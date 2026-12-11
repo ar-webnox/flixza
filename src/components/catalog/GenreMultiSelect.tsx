@@ -26,7 +26,7 @@ export function MatchToggle({ match, onMatch }: { match: MatchMode; onMatch: (m:
           role="radio"
           aria-checked={match === m}
           onClick={() => onMatch(m)}
-          className={cn("rounded-full px-3 py-1.5 transition", match === m ? "bg-accent text-white" : "text-ink-soft hover:text-ink")}
+          className={cn("rounded-full px-3 py-1.5 transition", match === m ? "bg-accent text-on-accent" : "text-ink-soft hover:text-ink")}
         >
           {m === "any" ? "Match any" : "Match all"}
         </button>
@@ -73,7 +73,7 @@ export function GenreMultiSelect({ selected, match, counts, onToggle, onMatch, o
                     onClick={() => onToggle(g.slug)}
                     className={cn("flex w-full items-center gap-2 rounded-xl border px-2.5 py-2 text-left text-sm font-semibold transition", on ? "border-accent bg-accent/15 text-ink" : "border-line text-ink-soft hover:border-line-strong hover:text-ink", n === 0 && !on && "opacity-45")}
                   >
-                    <span className={cn("grid size-4 shrink-0 place-items-center rounded border", on ? "border-accent bg-accent text-white" : "border-line-strong")}>
+                    <span className={cn("grid size-4 shrink-0 place-items-center rounded border", on ? "border-accent bg-accent text-on-accent" : "border-line-strong")}>
                       {on && <Icon name="check" size={11} strokeWidth={3} />}
                     </span>
                     <span className="flex-1 truncate">{g.name}</span>

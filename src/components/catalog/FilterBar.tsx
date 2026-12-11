@@ -114,7 +114,7 @@ export function FilterBar({ filters, update, genreCounts, total, lockGenres, sor
           <button type="button" className="chip h-10 flex-1 justify-center" onClick={() => sheet.current?.showModal()} aria-haspopup="dialog">
             <Icon name="filter" size={16} />
             Filters
-            {filterCount > 0 && <span className="grid min-w-5 place-items-center rounded-full bg-accent px-1.5 text-[0.65rem] font-bold leading-5 text-white">{filterCount}</span>}
+            {filterCount > 0 && <span className="grid min-w-5 place-items-center rounded-full bg-accent px-1.5 text-[0.65rem] font-bold leading-5 text-on-accent">{filterCount}</span>}
           </button>
           <Select label="Sort" value={filters.sort} options={sortOptions} onChange={(sort) => update({ sort })} align="right" className="min-w-0 flex-1" panelClassName="w-72 max-w-[85vw]" />
         </div>

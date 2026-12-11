@@ -55,7 +55,7 @@ export function PosterCard({ item, fluid = false, className, note, extraAction }
       </div>
 
       <div className="mt-3 px-0.5">
-        <h3 className="truncate text-[0.95rem] font-bold leading-tight tracking-tight">{item.title}</h3>
+        <h3 className="sr-only">{item.title}</h3>
         <p className="mt-1 flex items-center gap-1.5 text-xs text-ink-mute">
           {upcoming && <span className="badge badge-soon">Soon</span>}
           {fresh && <span className="badge badge-new">New</span>}

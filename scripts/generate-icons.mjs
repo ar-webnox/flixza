@@ -9,17 +9,17 @@ const sharp = require("sharp");
 const root = join(dirname(fileURLToPath(import.meta.url)), "..", "public");
 mkdirSync(join(root, "icons"), { recursive: true });
 
-const tile = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#f0b64a"/><path d="M17 13h31v10H27v26H17z" fill="#17210f"/><path d="M31 28a11 11 0 0 1 0 22z" fill="#17210f"/></svg>`;
-const full = (k) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#f0b64a"/><g transform="translate(32 32) scale(${k}) translate(-32 -32)"><path d="M17 13h31v10H27v26H17z" fill="#17210f"/><path d="M31 28a11 11 0 0 1 0 22z" fill="#17210f"/></g></svg>`;
-const bleed = full(0.7), apple = full(0.85);
-const word = (ink) => `<g fill="none" stroke="${ink}" stroke-width="6"><path d="M14 6C7 4 5 9 5 16V46M0 22H15" transform="translate(0 0)"/><path d="M0 4V46" transform="translate(25 0)"/><path d="M0 22V46M0 10V11" transform="translate(37 0)"/><path d="M0 22 20 46M20 22 0 46" transform="translate(49 0)"/><path d="M0 22H19L0 46H20" transform="translate(79 0)"/><path d="M21 34a10.5 12 0 1 0-21 0a10.5 12 0 1 0 21 0M21 22V46" transform="translate(109 0)"/></g>`;
-const lockup = (ink) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 64"><rect width="64" height="64" rx="14" fill="#f0b64a"/><path d="M17 13h31v10H27v26H17z" fill="#17210f"/><path d="M31 28a11 11 0 0 1 0 22z" fill="#17210f"/><g transform="translate(86 7)">${word(ink)}</g></svg>`;
+const tile = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#4527c4"/><path d="M20 49V18.5H47" fill="none" stroke="#fff" stroke-width="8"/><path d="M24 33.5H41" fill="none" stroke="#9fd0ff" stroke-width="8"/></svg>`;
+const full = (k) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#4527c4"/><g transform="translate(32 32) scale(${k}) translate(-31.5 -31.75)"><path d="M20 49V18.5H47" fill="none" stroke="#fff" stroke-width="8"/><path d="M24 33.5H41" fill="none" stroke="#9fd0ff" stroke-width="8"/></g></svg>`;
+const bleed = full(0.85), apple = full(1);
+const word = (ink) => `<svg width="183" height="40" viewBox="-1 0 183 40" fill="none" stroke="${ink}" stroke-width="7" stroke-miterlimit="8"><path d="M3.5 40V3.5H24M3.5 20H21" transform="translate(0 0)"/><path d="M3.5 0V36.5H22" transform="translate(33 0)"/><path d="M3.5 0V40" transform="translate(62 0)"/><path d="M.4 -4 31.6 44M31.6 -4 .4 44" transform="translate(76 0)"/><path d="M1 3.5H25L3.5 36.5H27" transform="translate(115 0)"/><path d="M1 44 16 0 31 44M8 29H24" transform="translate(148 0)"/></svg>`;
+const lockup = (ink) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 0 183 40">${word(ink)}</svg>`;
 
 const png = (svg, size) => sharp(Buffer.from(svg), { density: 384 }).resize(size, size).png({ compressionLevel: 9 }).toBuffer();
 
 writeFileSync(join(root, "icons/favicon.svg"), tile);
 writeFileSync(join(root, "icons/logo-mark.svg"), tile);
-writeFileSync(join(root, "icons/logo-on-light.svg"), lockup("#0f2326"));
+writeFileSync(join(root, "icons/logo-on-light.svg"), lockup("#12102e"));
 writeFileSync(join(root, "icons/logo-on-dark.svg"), lockup("#ffffff"));
 
 const out = {
@@ -43,6 +43,6 @@ const dir = imgs.map((img, i) => {
 writeFileSync(join(root, "favicon.ico"), Buffer.concat([head, ...dir, ...imgs]));
 
 // Open Graph card 1200×630
-const og = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630"><rect width="1200" height="630" fill="#0b1719"/><g transform="translate(180 215) scale(3.1)"><rect width="64" height="64" rx="14" fill="#f0b64a"/><path d="M17 13h31v10H27v26H17z" fill="#17210f"/><path d="M31 28a11 11 0 0 1 0 22z" fill="#17210f"/></g><g transform="translate(450 205) scale(4.1)">${word("#eef3ef")}</g></svg>`;
+const og = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630"><rect width="1200" height="630" fill="#090b1f"/><g transform="translate(240 235) scale(4)">${word("#f5f4ff")}</g></svg>`;
 writeFileSync(join(root, "og.png"), await sharp(Buffer.from(og)).png({ compressionLevel: 9 }).toBuffer());
 console.log("FLIXZA icons generated →", root);

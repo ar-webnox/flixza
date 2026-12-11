@@ -39,39 +39,21 @@ export function Hero({ items }: { items: Title[] }) {
       onFocusCapture={() => setHold(true)}
       onBlurCapture={() => setHold(false)}
     >
-      {items.map((item, i) => {
-        const active = i === index;
-        return (
-          <div
-            key={item.id}
-            role="group"
-            aria-roledescription="slide"
-            aria-label={`${i + 1} of ${count}`}
-            aria-hidden={!active}
-            inert={!active}
-            className={cn("absolute inset-0 transition-opacity duration-1000 ease-out", active ? "z-10 opacity-100" : "pointer-events-none z-0 opacity-0")}
-          >
-            {/* Artwork – phones get the portrait key-art, larger screens the widescreen backdrop */}
-            <div className={cn("absolute inset-0 origin-[70%_40%]", active && "animate-[kenburns_14s_ease-out_forwards]")}>
-              <Artwork item={item} showTitle={false} preserveAspectRatio="xMidYMin slice" className="absolute inset-0 size-full md:hidden" />
-              <Artwork item={item} variant="backdrop" preserveAspectRatio="xMaxYMid slice" className="absolute inset-0 hidden size-full md:block" />
-            </div>
-
-            {/* Blending to the theme background */}
-            <div className="absolute inset-0 bg-linear-to-t from-bg via-bg/85 via-38% to-transparent md:via-bg/15 md:via-30%" />
-            <div className="absolute inset-0 hidden bg-linear-to-r from-bg from-8% via-bg/70 via-38% to-transparent md:block" />
-            <div className="absolute inset-x-0 top-0 h-40 bg-linear-to-b from-bg/70 to-transparent" />
+      {items.slice(index, index + 1).map((item) => (
+          <div key={item.id} className="anim-in absolute inset-0">
+            <Artwork item={item} showTitle={false} priority className="absolute inset-0 size-full md:hidden" />
+            <Artwork item={item} variant="backdrop" preserveAspectRatio="xMaxYMid" className="absolute inset-0 hidden size-full md:block" />
+            <div className="hero-scrim absolute inset-0" />
 
             <div className="wrap relative flex h-full items-end pb-28 pt-28 md:pb-36 lg:pb-40">
-              <div key={active ? "on" : "off"} className="max-w-2xl">
-                <p className={cn("eyebrow", active && "anim-up")}>
-                  <span className="pulse-dot" />
+              <div className="max-w-2xl">
+                <p className={cn("eyebrow", "anim-up")}>
                   Featured {kindLabel(item.kind)}
                 </p>
-                <h1 className={cn("mt-4 text-[2.9rem] font-extrabold leading-[0.95] sm:text-6xl lg:text-7xl xl:text-[5.5rem]", active && "anim-up d1")}>
+                <h1 className={cn("mt-4 text-[2.9rem] font-extrabold leading-[0.95] sm:text-6xl lg:text-7xl xl:text-[5.5rem]", "anim-up d1")}>
                   {item.title}
                 </h1>
-                <div className={cn("mt-5 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm font-semibold text-ink-soft", active && "anim-up d2")}>
+                <div className={cn("mt-5 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm font-semibold text-ink-soft", "anim-up d2")}>
                   <span className="flex items-center gap-1 rounded-full bg-accent/15 px-2.5 py-1 text-ink">
                     <Icon name="star" size={13} className="text-[#f5b82e]" />
                     {item.score.toFixed(1)}
@@ -80,8 +62,8 @@ export function Hero({ items }: { items: Title[] }) {
                   <span>{metaLine(item)}</span>
                   <span className="hidden sm:inline">· {item.genres.slice(0, 3).map(genreName).join(" / ")}</span>
                 </div>
-                <p className={cn("mt-4 line-clamp-2 max-w-xl text-base md:line-clamp-3 text-ink-soft md:text-lg", active && "anim-up d3")}>{item.synopsis}</p>
-                <div className={cn("mt-7 flex flex-wrap items-center gap-3", active && "anim-up d4")}>
+                <p className={cn("mt-4 line-clamp-2 max-w-xl text-base md:line-clamp-3 text-ink-soft md:text-lg", "anim-up d3")}>{item.synopsis}</p>
+                <div className={cn("mt-7 flex flex-wrap items-center gap-3", "anim-up d4")}>
                   <PlayButton item={item} />
                   <MyListButton id={item.id} title={item.title} />
                   <Link href={hrefFor(item)} className="btn btn-glass btn-icon" aria-label={`More info about ${item.title}`} title="More info">
@@ -91,8 +73,7 @@ export function Hero({ items }: { items: Title[] }) {
               </div>
             </div>
           </div>
-        );
-      })}
+      ))}
 
       {/* Controls */}
       <div className="wrap absolute inset-x-0 bottom-6 z-20 md:bottom-10">

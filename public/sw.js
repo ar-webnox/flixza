@@ -1,7 +1,7 @@
 /* FLIXZA – minimal service worker (Step 01).
    Scope: precache a branded offline page and serve it when a navigation fails.
    It does NOT provide offline browsing of the catalogue. */
-const CACHE = "flixza-shell-v2";
+const CACHE = "flixza-shell-v3";
 const OFFLINE_URL = "/offline.html";
 const PRECACHE = [OFFLINE_URL, "/icons/icon-192.png", "/icons/favicon.svg"];
 

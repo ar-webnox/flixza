@@ -44,7 +44,7 @@ export function ThemeSwitcher({ className }: { className?: string }) {
                     active ? "text-ink" : "text-ink-soft",
                   )}
                 >
-                  <span className={cn("grid size-8 place-items-center rounded-lg", active ? "bg-accent text-white" : "bg-surface-2")}>
+                  <span className={cn("grid size-8 place-items-center rounded-lg", active ? "bg-bg text-ink" : "bg-surface-2")}>
                     <Icon name={o.icon} size={16} />
                   </span>
                   <span className="flex-1">

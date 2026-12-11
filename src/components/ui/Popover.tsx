@@ -1,7 +1,6 @@
 "use client";
 
 import { useCallback, useEffect, useId, useRef, useState, type ReactNode } from "react";
-import { AnimatePresence, motion } from "motion/react";
 import { cn } from "@/lib/utils";
 
 interface PopoverProps {
@@ -55,25 +54,19 @@ export function Popover({ label, button, children, align = "right", className, p
       >
         {button({ open })}
       </button>
-      <AnimatePresence>
         {open && (
-          <motion.div
+          <div
             id={panelId}
-            initial={{ opacity: 0, y: -8, scale: 0.96 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -6, scale: 0.97 }}
-            transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
             style={{ transformOrigin: align === "right" ? "top right" : "top left" }}
             className={cn(
-              "glass-panel absolute top-[calc(100%+0.6rem)] z-50 min-w-52 rounded-2xl p-1.5 shadow-[0_30px_60px_-20px_rgb(0_0_0/0.55)]",
+              "anim-in glass-panel absolute top-[calc(100%+0.6rem)] z-50 min-w-52 rounded-2xl p-1.5 shadow-[0_30px_60px_-20px_rgb(0_0_0/0.55)]",
               align === "right" ? "right-0" : "left-0",
               panelClassName,
             )}
           >
             {children(close)}
-          </motion.div>
+          </div>
         )}
-      </AnimatePresence>
     </div>
   );
 }

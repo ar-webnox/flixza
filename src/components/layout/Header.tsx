@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
 import { GENRES } from "@/lib/catalog";
 import { DESKTOP_NAV, DISCOVER_LINKS, NAV, isActive } from "@/lib/nav";
 import { useFavorites } from "@/lib/favorites";
@@ -21,7 +20,7 @@ function ListCount({ className }: { className?: string }) {
   const hydrated = useHydrated();
   if (!hydrated || ids.length === 0) return null;
   return (
-    <span className={cn("grid min-w-5 place-items-center rounded-full bg-accent px-1.5 text-[0.65rem] font-bold leading-5 text-white", className)} aria-label={`${ids.length} saved`}>
+    <span className={cn("grid min-w-5 place-items-center rounded-full bg-accent px-1.5 text-[0.65rem] font-bold leading-5 text-on-accent", className)} aria-label={`${ids.length} saved`}>
       {ids.length}
     </span>
   );
@@ -46,7 +45,7 @@ function ProfileMenu() {
   return (
     <Popover
       label="Profile menu"
-      buttonClassName="grid size-10 place-items-center rounded-full bg-accent text-sm font-extrabold text-on-accent shadow-[0_6px_18px_-6px_var(--accent)] transition hover:scale-105"
+      buttonClassName="grid size-10 place-items-center rounded-full bg-accent text-sm font-extrabold text-on-accent transition hover:scale-105"
       button={() => <span aria-hidden="true">G</span>}
       panelClassName="w-64"
     >
@@ -77,15 +76,13 @@ function BrowseMenu({ pathname }: { pathname: string }) {
     <Popover
       label="Browse menu"
       align="left"
-      buttonClassName={cn("relative flex h-9 items-center gap-1.5 rounded-full px-4 text-sm font-semibold transition-colors", active ? "text-white" : "text-ink-soft hover:text-ink")}
+      buttonClassName={cn("relative flex h-9 items-center gap-1.5 rounded-full px-4 text-sm font-semibold transition-colors", active ? "text-on-accent" : "text-ink-soft hover:text-ink")}
       panelClassName="fixed! inset-x-4! top-[4.9rem]! mx-auto w-auto! max-w-3xl p-5"
       button={({ open }) => (
         <>
           {active && (
-            <motion.span
-              layoutId="nav-pill"
-              className="absolute inset-0 rounded-full bg-accent shadow-[0_6px_18px_-6px_var(--accent)]"
-              transition={{ type: "spring", stiffness: 420, damping: 34 }}
+            <span
+              className="absolute inset-0 rounded-full bg-accent"
             />
           )}
           <span className="relative z-1">Browse</span>
@@ -101,7 +98,7 @@ function BrowseMenu({ pathname }: { pathname: string }) {
               {DISCOVER_LINKS.map((l) => (
                 <li key={l.href}>
                   <Link href={l.href} onClick={close} className="group flex items-center gap-3 rounded-2xl p-2.5 transition hover:bg-accent/10">
-                    <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-surface-2 text-accent transition group-hover:bg-accent group-hover:text-white">
+                    <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-surface-2 text-accent transition group-hover:bg-accent group-hover:text-on-accent">
                       <Icon name={l.icon} size={18} />
                     </span>
                     <span>
@@ -188,13 +185,11 @@ export function Header() {
                     <Link
                       href={n.href}
                       aria-current={active ? "page" : undefined}
-                      className={cn("relative flex h-9 items-center gap-2 rounded-full px-4 text-sm font-semibold transition-colors", active ? "text-white" : "text-ink-soft hover:text-ink")}
+                      className={cn("relative flex h-9 items-center gap-2 rounded-full px-4 text-sm font-semibold transition-colors", active ? "text-on-accent" : "text-ink-soft hover:text-ink")}
                     >
                       {active && (
-                        <motion.span
-                          layoutId="nav-pill"
-                          className="absolute inset-0 -z-0 rounded-full bg-accent shadow-[0_6px_18px_-6px_var(--accent)]"
-                          transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                        <span
+                          className="absolute inset-0 -z-0 rounded-full bg-accent"
                         />
                       )}
                       <span className="relative z-1">{n.label}</span>
@@ -227,21 +222,11 @@ export function Header() {
       </header>
 
       {/* Tablet & phone menu */}
-      <AnimatePresence>
         {menu && (
-          <motion.div
-            key="menu"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-30 overflow-y-auto bg-bg/90 pt-16 backdrop-blur-2xl md:pt-[4.5rem] lg:hidden"
+          <div
+            className="anim-in fixed inset-0 z-30 overflow-y-auto bg-bg pt-16 md:pt-[4.5rem] lg:hidden"
           >
-            <motion.div
-              initial={{ y: -16, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              exit={{ y: -10, opacity: 0 }}
-              transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+            <div
               className="wrap grid gap-8 pb-28 pt-6 md:grid-cols-2 md:gap-12 md:pt-10"
             >
               <SearchBox className="md:hidden md:col-span-2" onNavigate={() => setMenu(false)} />
@@ -255,9 +240,9 @@ export function Header() {
                         <Link
                           href={n.href}
                           aria-current={active ? "page" : undefined}
-                          className={cn("flex items-center gap-4 rounded-2xl px-4 py-3.5 font-display text-2xl font-extrabold transition", active ? "bg-accent text-ink" : "text-ink-soft hover:bg-accent/10 hover:text-ink")}
+                          className={cn("flex items-center gap-4 rounded-2xl px-4 py-3.5 font-display text-2xl font-extrabold transition", active ? "bg-accent text-on-accent" : "text-ink-soft hover:bg-accent/10 hover:text-ink")}
                         >
-                          <span className={cn("grid size-10 place-items-center rounded-xl", active ? "bg-accent text-white" : "bg-surface-2")}>
+                          <span className={cn("grid size-10 place-items-center rounded-xl", active ? "bg-bg text-ink" : "bg-surface-2")}>
                             <Icon name={n.icon} size={19} />
                           </span>
                           {n.label}
@@ -292,10 +277,9 @@ export function Header() {
                   <ThemeSegmented />
                 </div>
               </div>
-            </motion.div>
-          </motion.div>
+            </div>
+          </div>
         )}
-      </AnimatePresence>
     </>
   );
 }

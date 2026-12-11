@@ -147,7 +147,7 @@ export function LibraryView() {
               }
               className="py-12 md:py-20 max-w-xl"
             >
-              Tap the <span className="inline-grid size-6 translate-y-1 place-items-center rounded-full bg-accent text-white"><Icon name="plus" size={13} strokeWidth={2.4} /></span> on any title to save it here. Your list stays on this device.
+              Tap the <span className="inline-grid size-6 translate-y-1 place-items-center rounded-full bg-accent text-on-accent"><Icon name="plus" size={13} strokeWidth={2.4} /></span> on any title to save it here. Your list stays on this device.
             </EmptyState>
           ) : tab === "favorites" ? (
             <EmptyState

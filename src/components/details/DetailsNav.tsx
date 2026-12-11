@@ -49,7 +49,7 @@ export function DetailsNav({ items }: { items: DetailsNavItem[] }) {
               href={`#${i.id}`}
               aria-current={active === i.id ? "location" : undefined}
               onClick={() => setActive(i.id)}
-              className={cn("flex h-9 shrink-0 items-center rounded-full px-4 text-sm font-semibold transition", active === i.id ? "bg-linear-to-r from-violet-deep via-violet to-magenta text-white shadow-[0_6px_18px_-8px_var(--violet)]" : "text-ink-soft hover:text-ink")}
+              className={cn("flex h-9 shrink-0 items-center rounded-full px-4 text-sm font-semibold transition", active === i.id ? "bg-accent text-on-accent shadow-[0_6px_18px_-8px_var(--accent)]" : "text-ink-soft hover:text-ink")}
             >
               {i.label}
             </a>

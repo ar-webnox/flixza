@@ -45,7 +45,7 @@ export function Rail({ id, icon, title, eyebrow, href, hrefLabel = "See all", ch
       <div className="wrap mb-4 flex items-end justify-between gap-4 md:mb-5">
         <div>
           {eyebrow && (
-            <p className="eyebrow mb-1.5 text-violet">
+            <p className="eyebrow mb-1.5 text-accent">
               {icon && <Icon name={icon} size={14} />}
               {eyebrow}
             </p>
@@ -79,7 +79,7 @@ export function Rail({ id, icon, title, eyebrow, href, hrefLabel = "See all", ch
               onClick={() => by(side === "start" ? -1 : 1)}
               tabIndex={hidden ? -1 : 0}
               className={cn(
-                "glass absolute top-[38%] z-20 hidden size-12 -translate-y-1/2 place-items-center rounded-full text-ink transition duration-300 hover:border-violet hover:bg-violet hover:text-white md:grid",
+                "glass absolute top-[38%] z-20 hidden size-12 -translate-y-1/2 place-items-center rounded-full text-ink transition duration-300 hover:border-accent hover:bg-accent hover:text-white md:grid",
                 side === "start" ? "left-3 xl:left-6" : "right-3 xl:right-6",
                 hidden ? "pointer-events-none scale-75 opacity-0" : "opacity-0 group-hover/rail:opacity-100 focus-visible:opacity-100",
               )}

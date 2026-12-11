@@ -82,8 +82,8 @@ export function SettingsView() {
   return (
     <div className="wrap grid max-w-4xl gap-5">
       {blocked && (
-        <div role="alert" className="flex items-start gap-3 rounded-2xl border border-magenta/40 bg-magenta/10 p-4 text-sm">
-          <Icon name="alert" size={18} className="mt-0.5 shrink-0 text-magenta" />
+        <div role="alert" className="flex items-start gap-3 rounded-2xl border border-accent/40 bg-accent/10 p-4 text-sm">
+          <Icon name="alert" size={18} className="mt-0.5 shrink-0 text-accent" />
           <p>
             <span className="font-bold">Your browser is blocking storage.</span>{" "}
             <span className="text-ink-soft">Changes here apply until you close this tab, then reset. Allowing site data makes them stick.</span>
@@ -104,7 +104,7 @@ export function SettingsView() {
                 role="radio"
                 aria-checked={prefs.density === d.value}
                 onClick={() => set({ density: d.value })}
-                className={cn("h-9 rounded-full px-4 text-sm font-semibold transition", prefs.density === d.value ? "bg-linear-to-r from-violet-deep to-violet text-white shadow-[0_6px_16px_-6px_var(--violet)]" : "text-ink-soft hover:text-ink")}
+                className={cn("h-9 rounded-full px-4 text-sm font-semibold transition", prefs.density === d.value ? "bg-linear-to-r from-accent-deep to-accent text-on-accent shadow-[0_6px_16px_-6px_var(--accent)]" : "text-ink-soft hover:text-ink")}
               >
                 {d.label}
               </button>

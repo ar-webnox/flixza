@@ -6,7 +6,7 @@ export function Highlight({ text, query }: { text: string; query: string }) {
     <>
       {highlightParts(text, query).map((p, i) =>
         p.hit ? (
-          <mark key={i} className="bg-transparent font-extrabold text-violet">
+          <mark key={i} className="bg-transparent font-extrabold text-accent">
             {p.text}
           </mark>
         ) : (

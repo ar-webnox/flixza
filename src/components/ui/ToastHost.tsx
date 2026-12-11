@@ -23,7 +23,7 @@ export function ToastHost() {
                 t.onAction?.();
                 dismissToast(t.id);
               }}
-              className="shrink-0 rounded-full px-3 py-1.5 font-bold text-violet transition hover:bg-violet/15"
+              className="shrink-0 rounded-full px-3 py-1.5 font-bold text-accent transition hover:bg-accent/15"
             >
               {t.actionLabel}
             </button>

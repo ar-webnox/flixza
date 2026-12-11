@@ -35,7 +35,7 @@ export function ConfirmButton({ label, confirmLabel = "Tap again to confirm", ic
         } else setArmed(true);
       }}
       onBlur={() => setArmed(false)}
-      className={cn("chip h-10", armed && "border-magenta bg-magenta/15 text-magenta", className)}
+      className={cn("chip h-10", armed && "border-accent bg-accent/15 text-accent", className)}
       aria-live="polite"
     >
       <Icon name={armed ? "alert" : icon} size={15} />

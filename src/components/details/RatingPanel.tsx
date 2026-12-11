@@ -13,9 +13,9 @@ function ScoreRing({ score }: { score: number }) {
       <svg viewBox="0 0 100 100" className="size-full -rotate-90">
         <defs>
           <linearGradient id={`${id}g`} x1="0" y1="0" x2="1" y2="1">
-            <stop stopColor="#8b5cff" />
-            <stop offset="0.6" stopColor="#d946c0" />
-            <stop offset="1" stopColor="#2dd4e8" />
+            <stop stopColor="#f0b64a" />
+            <stop offset="0.6" stopColor="#8fcfc0" />
+            <stop offset="1" stopColor="#8fcfc0" />
           </linearGradient>
         </defs>
         <circle cx="50" cy="50" r={r} fill="none" stroke="var(--line-strong)" strokeWidth="8" />
@@ -39,7 +39,7 @@ function Bar({ label, value }: { label: string; value: number }) {
         <span className="font-bold tabular-nums">{value}%</span>
       </div>
       <div className="h-2 overflow-hidden rounded-full bg-surface-2" role="meter" aria-label={label} aria-valuemin={0} aria-valuemax={100} aria-valuenow={value}>
-        <div className="h-full rounded-full bg-linear-to-r from-violet to-magenta" style={{ width: `${value}%` }} />
+        <div className="h-full rounded-full bg-accent" style={{ width: `${value}%` }} />
       </div>
     </div>
   );
@@ -51,9 +51,9 @@ export function RatingPanel({ item }: { item: Title }) {
     const days = daysUntil(item.released);
     return (
       <div className="glass flex items-center gap-5 rounded-3xl p-5 sm:p-6">
-        <span className="grid size-16 shrink-0 place-items-center rounded-2xl bg-cyan/15 text-cyan"><Icon name="calendar" size={28} /></span>
+        <span className="grid size-16 shrink-0 place-items-center rounded-2xl bg-accent-2/15 text-accent-2"><Icon name="calendar" size={28} /></span>
         <div>
-          <p className="eyebrow text-cyan">Not rated yet</p>
+          <p className="eyebrow text-accent-2">Not rated yet</p>
           <p className="mt-1 text-xl font-extrabold">Premieres in {days} {days === 1 ? "day" : "days"}</p>
           <p className="text-sm text-ink-soft">{formatDate(item.released)}. Ratings open once it is released.</p>
         </div>

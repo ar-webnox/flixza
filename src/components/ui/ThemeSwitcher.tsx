@@ -22,7 +22,7 @@ export function ThemeSwitcher({ className }: { className?: string }) {
     <Popover
       label="Change theme"
       className={className}
-      buttonClassName="glass grid size-10 place-items-center rounded-full text-ink-soft transition hover:text-ink hover:border-violet"
+      buttonClassName="glass grid size-10 place-items-center rounded-full text-ink-soft transition hover:text-ink hover:border-accent"
       button={() => <Icon name={current} size={18} />}
       panelClassName="w-56"
     >
@@ -40,18 +40,18 @@ export function ThemeSwitcher({ className }: { className?: string }) {
                     close();
                   }}
                   className={cn(
-                    "flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm transition hover:bg-violet/10",
+                    "flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm transition hover:bg-accent/10",
                     active ? "text-ink" : "text-ink-soft",
                   )}
                 >
-                  <span className={cn("grid size-8 place-items-center rounded-lg", active ? "bg-violet text-white" : "bg-surface-2")}>
+                  <span className={cn("grid size-8 place-items-center rounded-lg", active ? "bg-accent text-white" : "bg-surface-2")}>
                     <Icon name={o.icon} size={16} />
                   </span>
                   <span className="flex-1">
                     <span className="block font-semibold leading-tight">{o.label}</span>
                     <span className="block text-xs text-ink-mute">{o.hint}</span>
                   </span>
-                  {active && <Icon name="check" size={16} className="text-cyan" />}
+                  {active && <Icon name="check" size={16} className="text-accent-2" />}
                 </button>
               </li>
             );
@@ -78,7 +78,7 @@ export function ThemeSegmented({ className }: { className?: string }) {
             onClick={() => setThemePref(o.value)}
             className={cn(
               "flex h-9 items-center gap-2 rounded-full px-3.5 text-sm font-semibold transition",
-              active ? "bg-linear-to-r from-violet-deep to-violet text-white shadow-[0_6px_16px_-6px_var(--violet)]" : "text-ink-soft hover:text-ink",
+              active ? "bg-linear-to-r from-accent-deep to-accent text-on-accent shadow-[0_6px_16px_-6px_var(--accent)]" : "text-ink-soft hover:text-ink",
             )}
           >
             <Icon name={o.icon} size={15} />

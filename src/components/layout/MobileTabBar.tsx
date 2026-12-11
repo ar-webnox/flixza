@@ -24,12 +24,12 @@ export function MobileTabBar() {
               <Link
                 href={n.href}
                 aria-current={active ? "page" : undefined}
-                className={cn("flex flex-col items-center gap-0.5 rounded-[1.15rem] py-2 text-[0.62rem] font-bold transition", active ? "bg-linear-to-b from-violet/25 to-magenta/10 text-ink" : "text-ink-mute")}
+                className={cn("flex flex-col items-center gap-0.5 rounded-[1.15rem] py-2 text-[0.62rem] font-bold transition", active ? "bg-accent text-ink" : "text-ink-mute")}
               >
                 <span className="relative">
-                  <Icon name={n.icon} size={21} className={active ? "text-violet" : undefined} strokeWidth={active ? 2.2 : 1.8} />
+                  <Icon name={n.icon} size={21} className={active ? "text-accent" : undefined} strokeWidth={active ? 2.2 : 1.8} />
                   {n.href === "/my-list" && hydrated && saved > 0 && (
-                    <span className="absolute -right-2.5 -top-1.5 grid min-w-4 place-items-center rounded-full bg-magenta px-1 text-[0.58rem] font-bold leading-4 text-white" aria-label={`${saved} saved`}>{saved}</span>
+                    <span className="absolute -right-2.5 -top-1.5 grid min-w-4 place-items-center rounded-full bg-accent px-1 text-[0.58rem] font-bold leading-4 text-white" aria-label={`${saved} saved`}>{saved}</span>
                   )}
                 </span>
                 {n.short}

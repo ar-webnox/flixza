@@ -39,7 +39,7 @@ export function MyListButton({ id, title, variant = "glass", className }: Props)
         className={cn(
           "relative z-10 grid size-9 place-items-center rounded-full border backdrop-blur-md transition duration-300 active:scale-90",
           saved
-            ? "border-transparent bg-violet text-white shadow-[0_0_18px_var(--violet)]"
+            ? "border-transparent bg-accent text-white shadow-[0_0_18px_var(--accent)]"
             : "border-white/25 bg-black/45 text-white hover:border-white/60 hover:bg-black/65",
           className,
         )}

@@ -26,7 +26,7 @@ export function MatchToggle({ match, onMatch }: { match: MatchMode; onMatch: (m:
           role="radio"
           aria-checked={match === m}
           onClick={() => onMatch(m)}
-          className={cn("rounded-full px-3 py-1.5 transition", match === m ? "bg-violet text-white" : "text-ink-soft hover:text-ink")}
+          className={cn("rounded-full px-3 py-1.5 transition", match === m ? "bg-accent text-white" : "text-ink-soft hover:text-ink")}
         >
           {m === "any" ? "Match any" : "Match all"}
         </button>
@@ -47,7 +47,7 @@ export function GenreMultiSelect({ selected, match, counts, onToggle, onMatch, o
       button={({ open }) => (
         <>
           <span className="text-ink-mute">Genre</span>
-          <span className={cn("font-bold", selected.length ? "text-violet" : "text-ink")}>{summary}</span>
+          <span className={cn("font-bold", selected.length ? "text-accent" : "text-ink")}>{summary}</span>
           <Icon name="chevronDown" size={14} className={cn("text-ink-mute transition-transform", open && "rotate-180")} />
         </>
       )}
@@ -57,7 +57,7 @@ export function GenreMultiSelect({ selected, match, counts, onToggle, onMatch, o
           <div className="mb-3 flex items-center justify-between gap-2">
             <MatchToggle match={match} onMatch={onMatch} />
             {selected.length > 0 && (
-              <button type="button" onClick={onClear} className="text-xs font-bold text-violet hover:underline">Clear</button>
+              <button type="button" onClick={onClear} className="text-xs font-bold text-accent hover:underline">Clear</button>
             )}
           </div>
           <ul className="grid max-h-80 grid-cols-2 gap-1.5 overflow-y-auto pr-1" role="group" aria-label="Genres">
@@ -71,9 +71,9 @@ export function GenreMultiSelect({ selected, match, counts, onToggle, onMatch, o
                     role="checkbox"
                     aria-checked={on}
                     onClick={() => onToggle(g.slug)}
-                    className={cn("flex w-full items-center gap-2 rounded-xl border px-2.5 py-2 text-left text-sm font-semibold transition", on ? "border-violet bg-violet/15 text-ink" : "border-line text-ink-soft hover:border-line-strong hover:text-ink", n === 0 && !on && "opacity-45")}
+                    className={cn("flex w-full items-center gap-2 rounded-xl border px-2.5 py-2 text-left text-sm font-semibold transition", on ? "border-accent bg-accent/15 text-ink" : "border-line text-ink-soft hover:border-line-strong hover:text-ink", n === 0 && !on && "opacity-45")}
                   >
-                    <span className={cn("grid size-4 shrink-0 place-items-center rounded border", on ? "border-violet bg-violet text-white" : "border-line-strong")}>
+                    <span className={cn("grid size-4 shrink-0 place-items-center rounded border", on ? "border-accent bg-accent text-white" : "border-line-strong")}>
                       {on && <Icon name="check" size={11} strokeWidth={3} />}
                     </span>
                     <span className="flex-1 truncate">{g.name}</span>

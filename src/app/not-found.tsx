@@ -9,9 +9,9 @@ export const metadata: Metadata = { title: "Page not found" };
 export default function NotFound() {
   return (
     <div className="relative isolate overflow-hidden pt-28 md:pt-40">
-      <div aria-hidden="true" className="absolute left-1/2 top-24 -z-10 size-[34rem] -translate-x-1/2 rounded-full bg-linear-to-br from-violet/30 via-magenta/15 to-cyan/10 blur-3xl" />
+      <div aria-hidden="true" className="absolute left-1/2 top-24 -z-10 size-[34rem] -translate-x-1/2 rounded-full bg-linear-to-br from-accent/30 via-accent/15 to-accent-2/10 blur-3xl" />
       <div className="wrap text-center">
-        <p className="eyebrow justify-center text-magenta">Error 404</p>
+        <p className="eyebrow justify-center text-accent">Error 404</p>
         <h1 className="flicker mt-2 font-display text-[7.5rem] font-extrabold leading-none sm:text-[11rem] md:text-[15rem]">
           <span className="text-gradient">4</span>
           <span className="stroke-numeral inline-block align-baseline" style={{ WebkitTextStrokeWidth: 3 }}>0</span>

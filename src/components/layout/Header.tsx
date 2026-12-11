@@ -21,7 +21,7 @@ function ListCount({ className }: { className?: string }) {
   const hydrated = useHydrated();
   if (!hydrated || ids.length === 0) return null;
   return (
-    <span className={cn("grid min-w-5 place-items-center rounded-full bg-magenta px-1.5 text-[0.65rem] font-bold leading-5 text-white", className)} aria-label={`${ids.length} saved`}>
+    <span className={cn("grid min-w-5 place-items-center rounded-full bg-accent px-1.5 text-[0.65rem] font-bold leading-5 text-white", className)} aria-label={`${ids.length} saved`}>
       {ids.length}
     </span>
   );
@@ -46,7 +46,7 @@ function ProfileMenu() {
   return (
     <Popover
       label="Profile menu"
-      buttonClassName="grid size-10 place-items-center rounded-full bg-linear-to-br from-violet to-magenta text-sm font-extrabold text-white shadow-[0_6px_18px_-6px_var(--violet)] transition hover:scale-105"
+      buttonClassName="grid size-10 place-items-center rounded-full bg-accent text-sm font-extrabold text-on-accent shadow-[0_6px_18px_-6px_var(--accent)] transition hover:scale-105"
       button={() => <span aria-hidden="true">G</span>}
       panelClassName="w-64"
     >
@@ -58,7 +58,7 @@ function ProfileMenu() {
           </div>
           <div className="border-t border-line pt-1.5">
             {links.map((l) => (
-              <Link key={l.href} href={l.href} onClick={close} className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-ink-soft transition hover:bg-violet/10 hover:text-ink">
+              <Link key={l.href} href={l.href} onClick={close} className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-ink-soft transition hover:bg-accent/10 hover:text-ink">
                 <Icon name={l.icon} size={17} />
                 {l.label}
                 <Count n={l.n} />
@@ -84,7 +84,7 @@ function BrowseMenu({ pathname }: { pathname: string }) {
           {active && (
             <motion.span
               layoutId="nav-pill"
-              className="absolute inset-0 rounded-full bg-linear-to-r from-violet-deep via-violet to-magenta shadow-[0_6px_18px_-6px_var(--violet)]"
+              className="absolute inset-0 rounded-full bg-accent shadow-[0_6px_18px_-6px_var(--accent)]"
               transition={{ type: "spring", stiffness: 420, damping: 34 }}
             />
           )}
@@ -100,8 +100,8 @@ function BrowseMenu({ pathname }: { pathname: string }) {
             <ul className="grid gap-1">
               {DISCOVER_LINKS.map((l) => (
                 <li key={l.href}>
-                  <Link href={l.href} onClick={close} className="group flex items-center gap-3 rounded-2xl p-2.5 transition hover:bg-violet/10">
-                    <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-surface-2 text-violet transition group-hover:bg-violet group-hover:text-white">
+                  <Link href={l.href} onClick={close} className="group flex items-center gap-3 rounded-2xl p-2.5 transition hover:bg-accent/10">
+                    <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-surface-2 text-accent transition group-hover:bg-accent group-hover:text-white">
                       <Icon name={l.icon} size={18} />
                     </span>
                     <span>
@@ -122,7 +122,7 @@ function BrowseMenu({ pathname }: { pathname: string }) {
                 </li>
               ))}
             </ul>
-            <Link href="/genres" onClick={close} className="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-violet hover:underline">
+            <Link href="/genres" onClick={close} className="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-accent hover:underline">
               Full genre directory
               <Icon name="arrowRight" size={15} />
             </Link>
@@ -193,7 +193,7 @@ export function Header() {
                       {active && (
                         <motion.span
                           layoutId="nav-pill"
-                          className="absolute inset-0 -z-0 rounded-full bg-linear-to-r from-violet-deep via-violet to-magenta shadow-[0_6px_18px_-6px_var(--violet)]"
+                          className="absolute inset-0 -z-0 rounded-full bg-accent shadow-[0_6px_18px_-6px_var(--accent)]"
                           transition={{ type: "spring", stiffness: 420, damping: 34 }}
                         />
                       )}
@@ -255,9 +255,9 @@ export function Header() {
                         <Link
                           href={n.href}
                           aria-current={active ? "page" : undefined}
-                          className={cn("flex items-center gap-4 rounded-2xl px-4 py-3.5 font-display text-2xl font-extrabold transition", active ? "bg-linear-to-r from-violet/20 to-magenta/10 text-ink" : "text-ink-soft hover:bg-violet/10 hover:text-ink")}
+                          className={cn("flex items-center gap-4 rounded-2xl px-4 py-3.5 font-display text-2xl font-extrabold transition", active ? "bg-accent text-ink" : "text-ink-soft hover:bg-accent/10 hover:text-ink")}
                         >
-                          <span className={cn("grid size-10 place-items-center rounded-xl", active ? "bg-violet text-white" : "bg-surface-2")}>
+                          <span className={cn("grid size-10 place-items-center rounded-xl", active ? "bg-accent text-white" : "bg-surface-2")}>
                             <Icon name={n.icon} size={19} />
                           </span>
                           {n.label}

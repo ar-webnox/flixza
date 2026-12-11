@@ -41,7 +41,7 @@ export function GenreDirectory() {
           ))}
         </div>
         <div className="flex items-center gap-2">
-          <label className="glass group flex h-10 min-w-0 flex-1 items-center gap-2 rounded-full pl-3.5 pr-3 transition focus-within:border-violet lg:w-64 lg:flex-none">
+          <label className="glass group flex h-10 min-w-0 flex-1 items-center gap-2 rounded-full pl-3.5 pr-3 transition focus-within:border-accent lg:w-64 lg:flex-none">
             <Icon name="search" size={16} className="shrink-0 text-ink-mute" />
             <span className="sr-only">Filter genres</span>
             <input
@@ -73,7 +73,7 @@ export function GenreDirectory() {
               <li key={g.slug}>
                 <Link
                   href={type === "all" ? `/genres/${g.slug}` : `/genres/${g.slug}?type=${type}`}
-                  className="group relative flex h-52 flex-col justify-between overflow-hidden rounded-3xl p-5 text-white shadow-[var(--shadow-card)] ring-1 ring-white/10 transition duration-500 hover:-translate-y-1.5 hover:shadow-[var(--shadow-glow)] md:h-56"
+                  className="group relative flex h-52 flex-col justify-between overflow-hidden rounded-3xl p-5 text-white shadow-[var(--shadow-card)] ring-1 ring-white/10 transition duration-500 hover:-translate-y-1.5 md:h-56"
                   style={{ background: `linear-gradient(130deg, ${g.colors[0]}, ${g.colors[1]})` }}
                 >
                   <div className="absolute inset-0 bg-linear-to-t from-black/50 via-transparent to-black/10" />

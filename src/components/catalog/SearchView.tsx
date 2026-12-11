@@ -118,8 +118,8 @@ export function SearchView() {
         className="mx-auto max-w-3xl"
       >
         <label htmlFor="page-search" className="sr-only">Search titles, people and genres</label>
-        <div className="glass group flex h-14 items-center gap-3 rounded-full px-5 transition focus-within:border-violet focus-within:shadow-[0_0_0_5px_color-mix(in_oklab,var(--violet)_22%,transparent)] md:h-16">
-          <Icon name="search" size={22} className="text-ink-mute transition group-focus-within:text-violet" />
+        <div className="glass group flex h-14 items-center gap-3 rounded-full px-5 transition focus-within:border-accent focus-within:shadow-[0_0_0_5px_color-mix(in_oklab,var(--accent)_22%,transparent)] md:h-16">
+          <Icon name="search" size={22} className="text-ink-mute transition group-focus-within:text-accent" />
           <input
             id="page-search"
             autoFocus
@@ -144,7 +144,7 @@ export function SearchView() {
           {showFix && sug?.didYouMean && (
             <p className="mb-5 text-center text-sm text-ink-soft">
               Did you mean{" "}
-              <button type="button" onClick={() => setQuery(sug.didYouMean as string)} className="font-extrabold text-violet hover:underline">
+              <button type="button" onClick={() => setQuery(sug.didYouMean as string)} className="font-extrabold text-accent hover:underline">
                 {sug.didYouMean}
               </button>
               ?
@@ -233,7 +233,7 @@ export function SearchView() {
             <div className="text-center">
               <div className="mb-4 flex items-center justify-center gap-3">
                 <p className="eyebrow">Recent searches</p>
-                <button type="button" onClick={history.clear} className="text-xs font-bold text-violet hover:underline">Clear</button>
+                <button type="button" onClick={history.clear} className="text-xs font-bold text-accent hover:underline">Clear</button>
               </div>
               <ul className="flex flex-wrap justify-center gap-2.5">
                 {history.items.map((s) => (
@@ -266,7 +266,7 @@ export function SearchView() {
               {byPopular(CATALOG).slice(0, 6).map((t) => <li key={t.id}><PosterCard item={t} fluid /></li>)}
             </ul>
             <p className="mt-6 text-center text-sm text-ink-mute">
-              Or head to <Link href="/genres" className="font-semibold text-violet hover:underline">all genres</Link>.
+              Or head to <Link href="/genres" className="font-semibold text-accent hover:underline">all genres</Link>.
             </p>
           </div>
         </div>

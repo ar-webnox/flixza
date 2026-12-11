@@ -72,7 +72,7 @@ export function Hero({ items }: { items: Title[] }) {
                   {item.title}
                 </h1>
                 <div className={cn("mt-5 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm font-semibold text-ink-soft", active && "anim-up d2")}>
-                  <span className="flex items-center gap-1 rounded-full bg-violet/15 px-2.5 py-1 text-ink">
+                  <span className="flex items-center gap-1 rounded-full bg-accent/15 px-2.5 py-1 text-ink">
                     <Icon name="star" size={13} className="text-[#f5b82e]" />
                     {item.score.toFixed(1)}
                   </span>
@@ -110,7 +110,7 @@ export function Hero({ items }: { items: Title[] }) {
                 <span className="absolute inset-x-0 top-1/2 h-[3px] -translate-y-1/2 overflow-hidden rounded-full bg-ink/20 transition-all group-hover:h-1">
                   <span
                     key={`${i === index}-${index}`}
-                    className={cn("absolute inset-0 origin-left rounded-full bg-linear-to-r from-violet to-magenta", i < index && "scale-x-100", i > index && "scale-x-0")}
+                    className={cn("absolute inset-0 origin-left rounded-full bg-accent", i < index && "scale-x-100", i > index && "scale-x-0")}
                     style={
                       i === index
                         ? { animation: `hero-progress ${INTERVAL}ms linear forwards`, animationPlayState: auto ? "running" : "paused", animationDuration: reduced ? "1ms" : undefined }
@@ -125,10 +125,10 @@ export function Hero({ items }: { items: Title[] }) {
             <span className="mr-2 hidden font-display text-sm font-bold tabular-nums text-ink-mute sm:block">
               <span className="text-ink">{String(index + 1).padStart(2, "0")}</span> / {String(count).padStart(2, "0")}
             </span>
-            <button type="button" aria-label="Previous slide" onClick={() => go(index - 1)} className="glass grid size-10 place-items-center rounded-full transition hover:border-violet hover:text-violet">
+            <button type="button" aria-label="Previous slide" onClick={() => go(index - 1)} className="glass grid size-10 place-items-center rounded-full transition hover:border-accent hover:text-accent">
               <Icon name="chevronLeft" size={18} />
             </button>
-            <button type="button" aria-label="Next slide" onClick={() => go(index + 1)} className="glass grid size-10 place-items-center rounded-full transition hover:border-violet hover:text-violet">
+            <button type="button" aria-label="Next slide" onClick={() => go(index + 1)} className="glass grid size-10 place-items-center rounded-full transition hover:border-accent hover:text-accent">
               <Icon name="chevronRight" size={18} />
             </button>
           </div>

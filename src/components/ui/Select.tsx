@@ -54,7 +54,7 @@ export function Select<T extends string | number>({ label, value, options, onCha
         <>
           {icon && <Icon name={icon} size={15} className="text-ink-mute" />}
           <span className="shrink-0 text-ink-mute">{label}</span>
-          <span className={cn("min-w-0 flex-1 truncate text-left font-bold", active ? "text-violet" : "text-ink")}>{current.label}</span>
+          <span className={cn("min-w-0 flex-1 truncate text-left font-bold", active ? "text-accent" : "text-ink")}>{current.label}</span>
           <Icon name="chevronDown" size={14} className={cn("text-ink-mute transition-transform", open && "rotate-180")} />
         </>
       )}
@@ -73,13 +73,13 @@ export function Select<T extends string | number>({ label, value, options, onCha
                     onChange(o.value);
                     close();
                   }}
-                  className={cn("flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm transition hover:bg-violet/10 focus-visible:bg-violet/10", selected ? "text-ink" : "text-ink-soft")}
+                  className={cn("flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm transition hover:bg-accent/10 focus-visible:bg-accent/10", selected ? "text-ink" : "text-ink-soft")}
                 >
                   <span className="flex-1">
                     <span className="block font-semibold leading-tight">{o.label}</span>
                     {o.hint && <span className="block text-xs text-ink-mute">{o.hint}</span>}
                   </span>
-                  {selected && <Icon name="check" size={16} className="text-cyan" />}
+                  {selected && <Icon name="check" size={16} className="text-accent-2" />}
                 </button>
               </li>
             );

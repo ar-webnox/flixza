@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, Plus_Jakarta_Sans } from "next/font/google";
+import { Schibsted_Grotesk, Figtree } from "next/font/google";
 import { THEME_INIT_SCRIPT } from "@/lib/themeScript";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
@@ -9,10 +9,10 @@ import { PwaRegister } from "@/components/ui/PwaRegister";
 import { ToastHost } from "@/components/ui/ToastHost";
 import "./globals.css";
 
-const display = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-bricolage", display: "swap" });
-const sans = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakarta", display: "swap" });
+const display = Schibsted_Grotesk({ subsets: ["latin"], variable: "--font-display-face", display: "swap" });
+const sans = Figtree({ subsets: ["latin"], variable: "--font-body-face", display: "swap" });
 
-const DESCRIPTION = "FLIXZA – discover movies, TV series and anime in a cinematic neon-lit interface.";
+const DESCRIPTION = "FLIXZA – discover movies, TV series and anime in a calm, cinematic interface.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
@@ -46,8 +46,8 @@ export const viewport: Viewport = {
   viewportFit: "cover",
   colorScheme: "dark light",
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#07060c" },
-    { media: "(prefers-color-scheme: light)", color: "#f7f5fc" },
+    { media: "(prefers-color-scheme: dark)", color: "#0b1719" },
+    { media: "(prefers-color-scheme: light)", color: "#eef2ef" },
   ],
 };
 

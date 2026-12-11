@@ -64,7 +64,7 @@ export default function HomePage() {
         <section className="wrap" aria-labelledby="genres-h">
           <div className="mb-5 flex items-end justify-between">
             <div>
-              <p className="eyebrow mb-1.5 text-cyan">Pick a mood</p>
+              <p className="eyebrow mb-1.5 text-accent-2">Pick a mood</p>
               <h2 id="genres-h" className="text-xl font-extrabold sm:text-2xl md:text-[1.7rem]">Browse by genre</h2>
             </div>
             <Link href="/genres" className="text-sm font-semibold text-ink-soft transition hover:text-ink">All genres</Link>

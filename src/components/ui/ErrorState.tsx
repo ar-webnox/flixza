@@ -18,7 +18,7 @@ interface Props {
 export function ErrorState({ title = "Something went wrong", children, onRetry, detail, className }: Props) {
   return (
     <div role="alert" className={cn("mx-auto flex max-w-lg flex-col items-center py-16 text-center", className)}>
-      <div className="mb-5 grid size-16 place-items-center rounded-full bg-magenta/15 text-magenta">
+      <div className="mb-5 grid size-16 place-items-center rounded-full bg-accent/15 text-accent">
         <Icon name="alert" size={28} />
       </div>
       <h2 className="text-2xl font-extrabold">{title}</h2>

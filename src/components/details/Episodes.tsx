@@ -25,7 +25,7 @@ function EpisodeCard({ item, season, ep, watched, onToggle, onPlay }: CardProps)
     <li
       id={`ep-${season}-${ep.number}`}
       data-watched={watched}
-      className={cn("group flex scroll-mt-44 gap-3.5 rounded-2xl border border-line bg-surface/60 p-2.5 transition hover:border-violet/50 hover:bg-surface sm:gap-5 sm:p-3", !ep.aired && "opacity-90")}
+      className={cn("group flex scroll-mt-44 gap-3.5 rounded-2xl border border-line bg-surface/60 p-2.5 transition hover:border-accent/50 hover:bg-surface sm:gap-5 sm:p-3", !ep.aired && "opacity-90")}
     >
       <button
         type="button"
@@ -50,7 +50,7 @@ function EpisodeCard({ item, season, ep, watched, onToggle, onPlay }: CardProps)
         )}
         <span className="absolute bottom-1.5 right-1.5 rounded bg-black/65 px-1.5 py-0.5 text-[0.65rem] font-bold text-white">{ep.runtime}</span>
         {watched && (
-          <span className="absolute left-1.5 top-1.5 grid size-6 place-items-center rounded-full bg-violet text-white shadow-[0_0_14px_var(--violet)]">
+          <span className="absolute left-1.5 top-1.5 grid size-6 place-items-center rounded-full bg-accent text-white shadow-[0_0_14px_var(--accent)]">
             <Icon name="check" size={13} strokeWidth={3} />
           </span>
         )}
@@ -73,7 +73,7 @@ function EpisodeCard({ item, season, ep, watched, onToggle, onPlay }: CardProps)
         </p>
         <p className={cn("mt-2 text-sm leading-relaxed text-ink-soft", !open && "line-clamp-2")}>{ep.description}</p>
         {long && (
-          <button type="button" aria-expanded={open} onClick={() => setOpen((v) => !v)} className="mt-1 text-xs font-bold text-violet hover:underline">
+          <button type="button" aria-expanded={open} onClick={() => setOpen((v) => !v)} className="mt-1 text-xs font-bold text-accent hover:underline">
             {open ? "Show less" : "Read more"}
           </button>
         )}
@@ -137,11 +137,11 @@ export function Episodes({ item }: { item: Title }) {
       {next && (
         <div className="glass mb-6 flex flex-col gap-4 rounded-3xl p-4 sm:flex-row sm:items-center sm:p-5">
           <div className="flex min-w-0 flex-1 items-center gap-4">
-            <span className="grid size-14 shrink-0 place-items-center rounded-2xl bg-linear-to-br from-violet to-magenta text-white shadow-[0_10px_24px_-8px_var(--violet)]">
+            <span className="grid size-14 shrink-0 place-items-center rounded-2xl bg-accent text-on-accent shadow-[0_10px_24px_-8px_var(--accent)]">
               <Icon name={next.mode === "caught-up" ? "check" : "play"} size={24} strokeWidth={next.mode === "caught-up" ? 2.6 : undefined} />
             </span>
             <div className="min-w-0">
-              <p className="eyebrow text-violet">{next.mode === "start" ? "Start watching" : next.mode === "continue" ? "Continue watching" : "You are all caught up"}</p>
+              <p className="eyebrow text-accent">{next.mode === "start" ? "Start watching" : next.mode === "continue" ? "Continue watching" : "You are all caught up"}</p>
               <p className="mt-0.5 truncate font-bold">S{next.season} E{next.episode.number} · {next.episode.title}</p>
               <p className="line-clamp-1 text-sm text-ink-soft">{next.mode === "caught-up" ? "Rewatch the latest episode or wait for the next one." : next.episode.description}</p>
             </div>
@@ -203,7 +203,7 @@ export function Episodes({ item }: { item: Title }) {
                   <span className="tabular-nums">{done}/{aired.length}</span>
                 </div>
                 <div className="h-1.5 overflow-hidden rounded-full bg-surface-2">
-                  <div className="h-full rounded-full bg-linear-to-r from-violet to-magenta transition-all duration-500" style={{ width: `${(done / aired.length) * 100}%` }} />
+                  <div className="h-full rounded-full bg-accent transition-all duration-500" style={{ width: `${(done / aired.length) * 100}%` }} />
                 </div>
               </div>
             )}

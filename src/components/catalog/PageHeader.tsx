@@ -22,7 +22,7 @@ export function PageHeader({ eyebrow, title, description, art, children }: Props
         </>
       )}
       <div className="wrap pb-10 md:pb-14">
-        <p className="eyebrow anim-up text-violet">{eyebrow}</p>
+        <p className="eyebrow anim-up text-accent">{eyebrow}</p>
         <h1 className="anim-up d1 mt-3 text-5xl font-extrabold leading-none sm:text-6xl md:text-7xl">{title}</h1>
         <p className="anim-up d2 mt-4 max-w-xl text-base text-ink-soft md:text-lg">{description}</p>
         {children && <div className="anim-up d3 mt-7">{children}</div>}

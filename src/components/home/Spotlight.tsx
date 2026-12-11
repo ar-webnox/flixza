@@ -7,7 +7,7 @@ function Card({ item, large = false }: { item: Title; large?: boolean }) {
   return (
     <Link
       href={hrefFor(item)}
-      className="group relative isolate flex h-full min-h-60 overflow-hidden rounded-3xl text-white ring-1 ring-white/10 shadow-[var(--shadow-card)] transition duration-500 hover:shadow-[var(--shadow-glow)]"
+      className="group relative isolate flex h-full min-h-60 overflow-hidden rounded-3xl text-white ring-1 ring-white/10 shadow-[var(--shadow-card)] transition duration-500"
     >
       <Artwork
         item={item}
@@ -42,7 +42,7 @@ export function Spotlight({ lead, side }: { lead: Title; side: [Title, Title] })
     <section className="wrap" aria-labelledby="spotlight-h">
       <div className="mb-5 flex items-end justify-between">
         <div>
-          <p className="eyebrow mb-1.5 text-magenta">Editor&apos;s spotlight</p>
+          <p className="eyebrow mb-1.5 text-accent">Editor&apos;s spotlight</p>
           <h2 id="spotlight-h" className="text-xl font-extrabold sm:text-2xl md:text-[1.7rem]">Worth staying in for</h2>
         </div>
       </div>

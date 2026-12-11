@@ -46,7 +46,7 @@ function ListArt() {
           style={{ transform: `translateX(calc(-50% + ${r * 4}px)) rotate(${r}deg)`, zIndex: i === 1 ? 2 : 1, animation: `float ${5 + i}s ease-in-out ${i * 0.4}s infinite` }}
         />
       ))}
-      <div className="absolute left-1/2 top-12 z-3 grid size-14 -translate-x-1/2 place-items-center rounded-full bg-linear-to-br from-violet to-magenta text-white shadow-[0_10px_30px_-6px_var(--violet)]">
+      <div className="absolute left-1/2 top-12 z-3 grid size-14 -translate-x-1/2 place-items-center rounded-full bg-accent text-on-accent shadow-[0_10px_30px_-6px_var(--accent)]">
         <Icon name="plus" size={26} strokeWidth={2.2} />
       </div>
     </div>
@@ -121,8 +121,8 @@ export function LibraryView() {
       </div>
 
       {blocked && (
-        <div role="alert" className="mb-6 flex items-start gap-3 rounded-2xl border border-magenta/40 bg-magenta/10 p-4 text-sm">
-          <Icon name="alert" size={18} className="mt-0.5 shrink-0 text-magenta" />
+        <div role="alert" className="mb-6 flex items-start gap-3 rounded-2xl border border-accent/40 bg-accent/10 p-4 text-sm">
+          <Icon name="alert" size={18} className="mt-0.5 shrink-0 text-accent" />
           <p>
             <span className="font-bold">Your browser is blocking storage.</span>{" "}
             <span className="text-ink-soft">Your list and favorites only last until you close this tab. Leaving private mode or allowing site data makes them stick.</span>
@@ -147,7 +147,7 @@ export function LibraryView() {
               }
               className="py-12 md:py-20 max-w-xl"
             >
-              Tap the <span className="inline-grid size-6 translate-y-1 place-items-center rounded-full bg-violet text-white"><Icon name="plus" size={13} strokeWidth={2.4} /></span> on any title to save it here. Your list stays on this device.
+              Tap the <span className="inline-grid size-6 translate-y-1 place-items-center rounded-full bg-accent text-white"><Icon name="plus" size={13} strokeWidth={2.4} /></span> on any title to save it here. Your list stays on this device.
             </EmptyState>
           ) : tab === "favorites" ? (
             <EmptyState
@@ -235,7 +235,7 @@ export function LibraryView() {
 
       {hydrated && tab === "recent" && !prefs.saveHistory && items.length > 0 && (
         <p className="mt-8 text-sm text-ink-mute">
-          Viewing history is currently off, so new titles are not added. <Link href="/settings" className="font-semibold text-violet hover:underline">Change this in preferences.</Link>
+          Viewing history is currently off, so new titles are not added. <Link href="/settings" className="font-semibold text-accent hover:underline">Change this in preferences.</Link>
         </p>
       )}
     </section>

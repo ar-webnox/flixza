@@ -30,7 +30,7 @@ export function FavoriteButton({ id, title, variant = "card", className }: Props
 
   if (variant === "glass") {
     return (
-      <button type="button" aria-pressed={on} aria-label={label} title={on ? "Favorited" : "Favorite"} onClick={onClick} className={cn("btn btn-glass btn-icon", on && "border-magenta/60 text-magenta", className)}>
+      <button type="button" aria-pressed={on} aria-label={label} title={on ? "Favorited" : "Favorite"} onClick={onClick} className={cn("btn btn-glass btn-icon", on && "border-accent/60 text-accent", className)}>
         <Icon name="heart" size={19} filled={on} />
       </button>
     );
@@ -44,7 +44,7 @@ export function FavoriteButton({ id, title, variant = "card", className }: Props
       onClick={onClick}
       className={cn(
         "relative z-10 grid size-9 place-items-center rounded-full border backdrop-blur-md transition duration-300 active:scale-90",
-        on ? "border-transparent bg-magenta text-white shadow-[0_0_18px_var(--magenta)]" : "border-white/25 bg-black/45 text-white hover:border-white/60 hover:bg-black/65",
+        on ? "border-transparent bg-accent text-white shadow-[0_0_18px_var(--accent)]" : "border-white/25 bg-black/45 text-white hover:border-white/60 hover:bg-black/65",
         className,
       )}
     >

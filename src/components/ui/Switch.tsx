@@ -11,7 +11,7 @@ interface SwitchProps {
   disabled?: boolean;
 }
 
-/** Accessible on/off switch in the NEON PULSE style. */
+/** Accessible on/off switch in the Matinee style. */
 export function Switch({ checked, onChange, labelledBy, describedBy, disabled }: SwitchProps) {
   return (
     <button
@@ -24,7 +24,7 @@ export function Switch({ checked, onChange, labelledBy, describedBy, disabled }:
       onClick={() => onChange(!checked)}
       className={cn(
         "relative h-7 w-12 shrink-0 rounded-full border transition-colors duration-300 disabled:cursor-not-allowed disabled:opacity-50",
-        checked ? "border-transparent bg-linear-to-r from-violet-deep to-magenta shadow-[0_6px_18px_-8px_var(--violet)]" : "border-line-strong bg-surface-2",
+        checked ? "border-transparent bg-accent shadow-[0_6px_18px_-8px_var(--accent)]" : "border-line-strong bg-surface-2",
       )}
     >
       <span className={cn("absolute top-0.5 size-[1.4rem] rounded-full bg-white shadow transition-all duration-300", checked ? "left-[1.35rem]" : "left-0.5")} />

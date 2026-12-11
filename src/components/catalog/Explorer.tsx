@@ -90,7 +90,7 @@ export function Explorer({ base = {}, lock = {}, showTypeTabs = false, heading, 
     <section id={id} className="wrap scroll-mt-24" aria-label="Browse all titles">
       {heading && (
         <div className="mb-6">
-          <p className="eyebrow mb-1.5 text-violet">{heading.eyebrow}</p>
+          <p className="eyebrow mb-1.5 text-accent">{heading.eyebrow}</p>
           <h2 className="text-2xl font-extrabold md:text-3xl">{heading.title}</h2>
         </div>
       )}

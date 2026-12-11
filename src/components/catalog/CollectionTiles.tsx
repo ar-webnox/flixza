@@ -14,7 +14,7 @@ interface Collection {
 }
 
 const COLLECTIONS: Collection[] = [
-  { href: "/explore?sort=trending", title: "Trending now", blurb: "Rising fastest this week", icon: "flame", colors: ["#6d3bf0", "#d946c0"], items: sectionTrending(undefined, 3) },
+  { href: "/explore?sort=trending", title: "Trending now", blurb: "Rising fastest this week", icon: "flame", colors: ["#e3a02c", "#8fcfc0"], items: sectionTrending(undefined, 3) },
   { href: "/explore?sort=top", title: "Top rated", blurb: "The highest scores on FLIXZA", icon: "trophy", colors: ["#1d4ed8", "#7c3aed"], items: sectionTopRated(undefined, 3) },
   { href: "/explore?status=upcoming&sort=soonest", title: "Coming soon", blurb: "Premieres on the calendar", icon: "calendar", colors: ["#0e7490", "#4f46e5"], items: sectionUpcoming(undefined, 3) },
   { href: "/explore?sort=added", title: "Recently added", blurb: "Fresh to the catalogue", icon: "clock", colors: ["#be185d", "#ea580c"], items: sectionRecent(undefined, 3) },
@@ -27,7 +27,7 @@ export function CollectionTiles() {
         <li key={c.href}>
           <Link
             href={c.href}
-            className="group relative flex h-36 items-end justify-between overflow-hidden rounded-3xl p-5 text-white shadow-[var(--shadow-card)] ring-1 ring-white/10 transition duration-500 hover:-translate-y-1 hover:shadow-[var(--shadow-glow)] md:h-40"
+            className="group relative flex h-36 items-end justify-between overflow-hidden rounded-3xl p-5 text-white shadow-[var(--shadow-card)] ring-1 ring-white/10 transition duration-500 hover:-translate-y-1 md:h-40"
             style={{ background: `linear-gradient(125deg, ${c.colors[0]}, ${c.colors[1]})` }}
           >
             <div className="relative z-1">

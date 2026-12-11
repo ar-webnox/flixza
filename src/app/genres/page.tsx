@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export default function GenresPage() {
   return (
     <>
-      <PageHeader eyebrow="Explore" title="Genres" description={`${GENRES.length} genres across movies, series and anime. Pick a mood and let the neon lead the way.`} />
+      <PageHeader eyebrow="Explore" title="Genres" description={`${GENRES.length} genres across movies, series and anime. Start from the mood you are in.`} />
       <div className="pb-4"><GenreDirectory /></div>
     </>
   );

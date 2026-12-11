@@ -66,18 +66,18 @@ export function TitleDetails({ item }: { item: Title }) {
 
           <div className="grid items-end gap-8 sm:grid-cols-[13rem_1fr] md:grid-cols-[15rem_1fr] md:gap-12 lg:grid-cols-[18rem_1fr]">
             <div className="anim-up mx-auto w-44 sm:mx-0 sm:w-full">
-              <div className="poster aspect-2/3 shadow-[0_30px_70px_-20px_var(--violet)]">
+              <div className="poster aspect-2/3 shadow-[0_30px_70px_-20px_var(--accent)]">
                 <Artwork item={item} className="absolute inset-0 size-full" />
               </div>
             </div>
 
             <div>
-              <p className="eyebrow anim-up d1 text-violet">{kindLabel(item.kind)}{item.kind === "anime" ? " · Series" : ""}</p>
+              <p className="eyebrow anim-up d1 text-accent">{kindLabel(item.kind)}{item.kind === "anime" ? " · Series" : ""}</p>
               <h1 className="anim-up d1 mt-3 text-4xl font-extrabold leading-[0.98] sm:text-5xl lg:text-7xl">{item.title}</h1>
               <p className="anim-up d2 mt-4 text-lg italic text-ink-soft md:text-xl">{item.tagline}</p>
               <div className="anim-up d2 mt-5 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm font-semibold text-ink-soft">
                 {isRated(item) ? (
-                  <span className="flex items-center gap-1 rounded-full bg-violet/15 px-2.5 py-1 text-ink"><Icon name="star" size={13} className="text-[#f5b82e]" />{item.score.toFixed(1)}</span>
+                  <span className="flex items-center gap-1 rounded-full bg-accent/15 px-2.5 py-1 text-ink"><Icon name="star" size={13} className="text-[#f5b82e]" />{item.score.toFixed(1)}</span>
                 ) : (
                   <span className="badge badge-soon h-6 px-2.5 text-[0.65rem]">Coming soon</span>
                 )}
@@ -122,8 +122,8 @@ export function TitleDetails({ item }: { item: Title }) {
             <h2 id="overview-h" className="mb-4 text-xl font-extrabold md:text-2xl">Overview</h2>
             <p className="max-w-3xl text-lg leading-relaxed text-ink-soft">{item.synopsis}</p>
             {releasing && (
-              <p className="mt-5 flex max-w-3xl items-start gap-3 rounded-2xl border border-cyan/30 bg-cyan/10 p-4 text-sm">
-                <Icon name="calendar" size={18} className="mt-0.5 shrink-0 text-cyan" />
+              <p className="mt-5 flex max-w-3xl items-start gap-3 rounded-2xl border border-accent-2/30 bg-accent-2/10 p-4 text-sm">
+                <Icon name="calendar" size={18} className="mt-0.5 shrink-0 text-accent-2" />
                 <span>
                   <span className="font-bold">Next episode: S{releasing.season} E{releasing.episode.number}, {releasing.episode.title}.</span>{" "}
                   <span className="text-ink-soft">Airs {weekday(releasing.episode.airDate)} {shortDate(releasing.episode.airDate)}.</span>

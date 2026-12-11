@@ -13,7 +13,7 @@ const COLS: Array<{ title: string; links: Array<[string, string]> }> = [
 export function Footer() {
   return (
     <footer className="relative mt-24 border-t border-line pb-28 pt-14 md:mt-32 md:pb-12">
-      <div className="absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-violet to-transparent opacity-60" />
+      <div className="absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-accent to-transparent opacity-60" />
       <div className="wrap">
         <div className="grid gap-12 lg:grid-cols-[1.4fr_2fr]">
           <div className="max-w-sm">
@@ -28,7 +28,7 @@ export function Footer() {
                 <ul className="grid gap-2.5">
                   {c.links.map(([label, href]) => (
                     <li key={href}>
-                      <Link href={href} className="text-sm font-medium text-ink-soft transition hover:text-violet">{label}</Link>
+                      <Link href={href} className="text-sm font-medium text-ink-soft transition hover:text-accent">{label}</Link>
                     </li>
                   ))}
                 </ul>

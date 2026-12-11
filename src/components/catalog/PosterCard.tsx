@@ -69,7 +69,7 @@ export function PosterCard({ item, fluid = false, className, note, extraAction }
             {upcoming ? formatDate(item.released) : item.year} · {genreName(item.genres[0])}
           </span>
         </p>
-        {note && <p className="mt-1 truncate text-xs font-semibold text-violet">{note}</p>}
+        {note && <p className="mt-1 truncate text-xs font-semibold text-accent">{note}</p>}
       </div>
     </article>
   );

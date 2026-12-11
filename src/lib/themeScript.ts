@@ -6,7 +6,7 @@
 
 export const THEME_KEY = "flixza-theme";
 export const PREFS_KEY = "flixza:prefs:v1";
-export const THEME_COLORS = { dark: "#07060c", light: "#f7f5fc" } as const;
+export const THEME_COLORS = { dark: "#0b1719", light: "#eef2ef" } as const;
 
 /** Runs before first paint (inlined in <head>): applies the theme and stored display preferences with no flash. */
 export const THEME_INIT_SCRIPT = `(function(){try{var p=localStorage.getItem("${THEME_KEY}")||"system";var d=p==="dark"||(p!=="light"&&window.matchMedia("(prefers-color-scheme: dark)").matches);var r=d?"dark":"light";var e=document.documentElement;e.dataset.theme=r;e.style.colorScheme=r;try{var q=JSON.parse(localStorage.getItem("${PREFS_KEY}")||"{}");if(q.density==="compact")e.dataset.density="compact";if(q.hoverPreviews===false)e.dataset.previews="off";}catch(_){}}catch(_){document.documentElement.dataset.theme="dark";}})();`;

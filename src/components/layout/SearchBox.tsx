@@ -119,12 +119,12 @@ export function SearchBox({ className, autoFocus = false, onNavigate }: { classN
   }
 
   const showList = open && opts.length > 0;
-  const rowCls = (i: number) => cn("flex w-full items-center gap-3 rounded-xl p-2 text-left transition", i === active ? "bg-violet/15" : "hover:bg-violet/10");
+  const rowCls = (i: number) => cn("flex w-full items-center gap-3 rounded-xl p-2 text-left transition", i === active ? "bg-accent/15" : "hover:bg-accent/10");
 
   return (
     <div ref={root} className={cn("relative", className)} role="search">
-      <div className="glass group flex h-10 items-center gap-2 rounded-full pl-3.5 pr-2 transition focus-within:border-violet focus-within:shadow-[0_0_0_4px_color-mix(in_oklab,var(--violet)_25%,transparent)]">
-        <Icon name="search" size={18} className="shrink-0 text-ink-mute transition group-focus-within:text-violet" />
+      <div className="glass group flex h-10 items-center gap-2 rounded-full pl-3.5 pr-2 transition focus-within:border-accent focus-within:shadow-[0_0_0_4px_color-mix(in_oklab,var(--accent)_25%,transparent)]">
+        <Icon name="search" size={18} className="shrink-0 text-ink-mute transition group-focus-within:text-accent" />
         <input
           ref={input}
           autoFocus={autoFocus}
@@ -169,7 +169,7 @@ export function SearchBox({ className, autoFocus = false, onNavigate }: { classN
                     <div className="flex items-center justify-between px-2 pb-1 pt-2.5">
                       <p className="eyebrow text-[0.65rem]">{HEADINGS[o.kind]}</p>
                       {o.kind === "recent" && (
-                        <button type="button" onClick={history.clear} className="text-xs font-bold text-violet hover:underline">Clear</button>
+                        <button type="button" onClick={history.clear} className="text-xs font-bold text-accent hover:underline">Clear</button>
                       )}
                     </div>
                   )}
@@ -183,14 +183,14 @@ export function SearchBox({ className, autoFocus = false, onNavigate }: { classN
                         <span className="min-w-0 flex-1">
                           <span className="block truncate text-sm font-bold"><Highlight text={o.r.t.title} query={q} /></span>
                           <span className="block truncate text-xs text-ink-mute">{kindLabel(o.r.t.kind)} · {metaLine(o.r.t)}</span>
-                          {o.r.reasons[0] && <span className="block truncate text-xs font-semibold text-violet">{o.r.reasons[0]}</span>}
+                          {o.r.reasons[0] && <span className="block truncate text-xs font-semibold text-accent">{o.r.reasons[0]}</span>}
                         </span>
                         <Icon name="chevronRight" size={16} className="text-ink-mute" />
                       </Link>
                     )}
                     {o.kind === "person" && (
                       <Link href={o.href} onClick={() => finish(trimmed)} className={rowCls(i)}>
-                        <span className="grid size-10 shrink-0 place-items-center rounded-full bg-linear-to-br from-violet to-magenta text-xs font-extrabold text-white" aria-hidden="true">{initials(o.hit.name)}</span>
+                        <span className="grid size-10 shrink-0 place-items-center rounded-full bg-accent text-xs font-extrabold text-on-accent" aria-hidden="true">{initials(o.hit.name)}</span>
                         <span className="min-w-0 flex-1">
                           <span className="block truncate text-sm font-bold"><Highlight text={o.hit.name} query={q} /></span>
                           <span className="block text-xs text-ink-mute">{o.hit.count} {o.hit.count === 1 ? "title" : "titles"}</span>
@@ -221,18 +221,18 @@ export function SearchBox({ className, autoFocus = false, onNavigate }: { classN
                     )}
                     {o.kind === "trend" && (
                       <button type="button" tabIndex={-1} onClick={() => activate(o)} className={rowCls(i)}>
-                        <Icon name="flame" size={17} className="shrink-0 text-magenta" />
+                        <Icon name="flame" size={17} className="shrink-0 text-accent" />
                         <span className="truncate text-sm font-semibold">{o.text}</span>
                       </button>
                     )}
                     {o.kind === "fix" && (
                       <button type="button" tabIndex={-1} onClick={() => activate(o)} className={rowCls(i)}>
-                        <Icon name="sparkle" size={17} className="shrink-0 text-cyan" />
-                        <span className="text-sm">Did you mean <strong className="font-extrabold text-violet">{o.text}</strong>?</span>
+                        <Icon name="sparkle" size={17} className="shrink-0 text-accent-2" />
+                        <span className="text-sm">Did you mean <strong className="font-extrabold text-accent">{o.text}</strong>?</span>
                       </button>
                     )}
                     {o.kind === "all" && (
-                      <button type="button" tabIndex={-1} onClick={() => activate(o)} className={cn(rowCls(i), "justify-between font-semibold text-violet")}>
+                      <button type="button" tabIndex={-1} onClick={() => activate(o)} className={cn(rowCls(i), "justify-between font-semibold text-accent")}>
                         <span className="min-w-0 truncate text-sm">See all results for &ldquo;{o.text}&rdquo;</span>
                         <Icon name="arrowRight" size={16} />
                       </button>

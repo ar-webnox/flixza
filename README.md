@@ -1,7 +1,7 @@
 # FLIXZA – Step 04: Search, Library & Preferences
 
-Premium movie, TV and anime discovery. Design language: **NEON PULSE**
-(electric violet · subtle magenta · controlled cyan, on a cinematic dark theme with a matching light theme).
+Premium movie, TV and anime discovery. Design language: **Matinee**
+(deep petrol and marigold in dark, mist and teal in light).
 
 > Step 01 was the brand + UI foundation, Step 02 the discovery experience, Step 03 the title details, Step 04 search, library and preferences.
 > There is **no video playback** and no real catalogue – all 56 titles, cast, studios and artwork
@@ -24,7 +24,7 @@ npm run icons      # regenerate favicon / app icons / OG image from vector sourc
 ```
 Optional: set `NEXT_PUBLIC_SITE_URL` (e.g. `https://flixza.example`) so Open Graph URLs resolve correctly.
 
-> `next/font/google` downloads Bricolage Grotesque and Plus Jakarta Sans at build time, so the first
+> `next/font/google` downloads Schibsted Grotesk and Figtree at build time, so the first
 > `npm run build` needs internet access. Fonts are then self-hosted by Next.
 
 ## Stack

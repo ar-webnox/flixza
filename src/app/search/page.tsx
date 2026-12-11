@@ -9,7 +9,7 @@ export default function SearchPage() {
   return (
     <div className="pb-4 pt-28 md:pt-36">
       <div className="wrap mb-8 text-center">
-        <p className="eyebrow justify-center text-violet">Find your next watch</p>
+        <p className="eyebrow justify-center text-accent">Find your next watch</p>
         <h1 className="mt-3 text-4xl font-extrabold sm:text-5xl md:text-6xl">Search</h1>
       </div>
       <Suspense fallback={<SearchSkeleton />}>

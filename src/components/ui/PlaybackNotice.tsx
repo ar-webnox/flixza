@@ -51,7 +51,7 @@ export function PlaybackNotice({ open, onClose, item, label }: Props) {
             <h2 id={`play-${item.id}`} className="mt-2 text-2xl font-extrabold">
               {item.title}
             </h2>
-            {label && <p className="mt-1 text-sm font-semibold text-violet">{label}</p>}
+            {label && <p className="mt-1 text-sm font-semibold text-accent">{label}</p>}
             <p className="mt-2 text-ink-soft">
               FLIXZA is a discovery interface. Video playback is deliberately not part of this build, so there is nothing to stream yet.
             </p>

@@ -2,7 +2,7 @@
 
 /**
  * Last-resort boundary for errors in the root layout itself. It replaces the whole document,
- * so it cannot rely on the app's CSS and styles itself inline in the NEON PULSE palette.
+ * so it cannot rely on the app's CSS and styles itself inline in the Matinee palette.
  */
 export default function GlobalError({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {
   return (
@@ -16,8 +16,8 @@ export default function GlobalError({ error, reset }: { error: Error & { digest?
           padding: "2rem",
           textAlign: "center",
           fontFamily: "system-ui, -apple-system, 'Segoe UI', sans-serif",
-          color: "#f4f2ff",
-          background: "radial-gradient(40rem 30rem at 10% 0, rgba(139,92,255,.3), transparent 60%), radial-gradient(36rem 26rem at 100% 100%, rgba(217,70,192,.2), transparent 60%), #07060c",
+          color: "#eef3ef",
+          background: "radial-gradient(40rem 30rem at 10% 0, rgba(139,92,255,.3), transparent 60%), radial-gradient(36rem 26rem at 100% 100%, rgba(217,70,192,.2), transparent 60%), #0b1719",
         }}
       >
         <main role="alert">
@@ -26,7 +26,7 @@ export default function GlobalError({ error, reset }: { error: Error & { digest?
           <button
             type="button"
             onClick={reset}
-            style={{ font: "inherit", fontWeight: 700, color: "#fff", border: 0, borderRadius: 999, padding: ".95rem 1.8rem", cursor: "pointer", background: "linear-gradient(110deg,#6d3bf0,#8b5cff 45%,#d946c0)" }}
+            style={{ font: "inherit", fontWeight: 700, color: "#fff", border: 0, borderRadius: 999, padding: ".95rem 1.8rem", cursor: "pointer", background: "linear-gradient(110deg,#e3a02c,#f0b64a 45%,#8fcfc0)" }}
           >
             Try again
           </button>

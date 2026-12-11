@@ -19,7 +19,7 @@ export function CastCrew({ item }: { item: Title }) {
       <ul className="grid grid-cols-1 gap-3 min-[460px]:grid-cols-2 md:grid-cols-3 xl:grid-cols-4">
         {cast.map((c, i) => (
           <li key={c.name}>
-            <Link href={c.href} className="group flex h-full items-center gap-3.5 rounded-2xl border border-line bg-surface/60 p-3 transition hover:-translate-y-0.5 hover:border-violet/60 hover:bg-surface">
+            <Link href={c.href} className="group flex h-full items-center gap-3.5 rounded-2xl border border-line bg-surface/60 p-3 transition hover:-translate-y-0.5 hover:border-accent/60 hover:bg-surface">
               <span
                 className="grid size-12 shrink-0 place-items-center rounded-full text-sm font-extrabold text-white shadow-lg"
                 style={{ background: `linear-gradient(${135 + i * 40}deg, ${item.palette[1]}, ${item.palette[0]})` }}
@@ -28,7 +28,7 @@ export function CastCrew({ item }: { item: Title }) {
                 {initials(c.name)}
               </span>
               <span className="min-w-0 flex-1">
-                <span className="block truncate text-sm font-bold leading-tight group-hover:text-violet">{c.name}</span>
+                <span className="block truncate text-sm font-bold leading-tight group-hover:text-accent">{c.name}</span>
                 <span className="mt-0.5 block text-xs text-ink-mute">{c.role}</span>
               </span>
               <Icon name="arrowRight" size={15} className="shrink-0 text-ink-mute opacity-0 transition group-hover:translate-x-0.5 group-hover:opacity-100" />
@@ -43,7 +43,7 @@ export function CastCrew({ item }: { item: Title }) {
           <div key={c.role} className="flex items-baseline justify-between gap-4 border-b border-line py-3">
             <dt className="text-sm text-ink-mute">{c.role}</dt>
             <dd className="text-right text-sm font-bold">
-              <Link href={c.href} className="transition hover:text-violet">{c.name}</Link>
+              <Link href={c.href} className="transition hover:text-accent">{c.name}</Link>
             </dd>
           </div>
         ))}
@@ -51,7 +51,7 @@ export function CastCrew({ item }: { item: Title }) {
           <div className="flex items-baseline justify-between gap-4 border-b border-line py-3">
             <dt className="text-sm text-ink-mute">Studio</dt>
             <dd className="text-right text-sm font-bold">
-              <Link href={`/search?q=${encodeURIComponent(item.studio)}`} className="transition hover:text-violet">{item.studio}</Link>
+              <Link href={`/search?q=${encodeURIComponent(item.studio)}`} className="transition hover:text-accent">{item.studio}</Link>
             </dd>
           </div>
         )}

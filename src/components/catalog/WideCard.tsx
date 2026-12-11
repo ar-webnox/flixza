@@ -23,7 +23,7 @@ export function WideCard({ item, caption = "release", className }: Props) {
         <Artwork item={item} variant="backdrop" className="absolute inset-0 size-full transition duration-700 ease-out group-hover:scale-105" />
         <div className="absolute inset-0 bg-linear-to-t from-black/85 via-black/20 to-black/25" />
         <Link href={hrefFor(item)} className="absolute inset-0 z-1 rounded-[inherit]" aria-label={`${item.title}, ${kindLabel(item.kind)}. ${label}`} />
-        <span className={cn("absolute left-3 top-3 z-2 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[0.68rem] font-bold backdrop-blur-md", upcoming ? "bg-cyan/90 text-[#04222a]" : "bg-black/55 text-white")}>
+        <span className={cn("absolute left-3 top-3 z-2 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[0.68rem] font-bold backdrop-blur-md", upcoming ? "bg-accent-2/90 text-[#04222a]" : "bg-black/55 text-white")}>
           <Icon name="calendar" size={12} />
           {label}
         </span>
